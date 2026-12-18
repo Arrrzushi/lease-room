@@ -1,0 +1,1824 @@
+{
+  "version": 1,
+  "about": "One rule set, read by the TypeScript engine in the browser and the Python engine in the API. Patterns use only syntax that behaves the same in both. <OWNER>, <TENANT> and the other macros are expanded before compiling.",
+  "macros": {
+    "OWNER": "(?:owner|landlord|landlady|lessor|licensor)",
+    "TENANT": "(?:tenant|lessee|licensee|occupant)",
+    "LEAVE": "(?:terminat|vacat|end\\b|ending|ends\\b|leave|leaving|quit|cancel|determin)",
+    "RISE": "(?:increas|enhanc|escalat|hike|revis|raise)"
+  },
+  "words": {
+    "owner": [
+      "licensor",
+      "lessor",
+      "landlord",
+      "landlady",
+      "owner"
+    ],
+    "tenant": [
+      "licensee",
+      "lessee",
+      "tenant"
+    ]
+  },
+  "sources": {
+    "mta": {
+      "title": "Model Tenancy Act, 2021",
+      "url": "https://livelaw.in/pdf_upload/model-tenancy-act-394449.pdf",
+      "note": "A model law. It applies only where a state has adopted it."
+    },
+    "pib": {
+      "title": "Press Information Bureau, 11 August 2021",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1744760",
+      "note": "The Model Tenancy Act sent to states. Confirms that each state decides whether to adopt it."
+    },
+    "prs": {
+      "title": "PRS summary of the Act",
+      "url": "https://prsindia.org/billtrack/the-model-tenancy-act-2021",
+      "note": "Explains that rent is a state subject and the Act is a suggested framework."
+    },
+    "tpa106": {
+      "title": "Transfer of Property Act, 1882, section 106",
+      "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/106.php",
+      "note": "Fifteen days' notice for a month to month lease, when there is no contract, local law or usage saying otherwise."
+    },
+    "tpa108": {
+      "title": "Transfer of Property Act, 1882, section 108",
+      "url": "https://www.advocatekhoj.com/library/bareacts/transferofproperty/108.php",
+      "note": "The tenant returns the home as it was, apart from reasonable wear and tear, unless the contract says otherwise."
+    },
+    "reg17": {
+      "title": "Registration Act, 1908, section 17",
+      "url": "https://www.advocatekhoj.com/library/bareacts/registration/17.php",
+      "note": "Leases for more than one year are on the list of documents that must be registered."
+    },
+    "ipleaders": {
+      "title": "iPleaders guide to rent agreements",
+      "url": "https://blog.ipleaders.in/rent-agreement-format-india/",
+      "note": "Describes common notice periods, yearly increases and refund windows."
+    },
+    "nobroker": {
+      "title": "NoBroker on yearly increases",
+      "url": "https://www.nobroker.in/blog/escalation-clause-in-rent-agreement/",
+      "note": "Puts the usual yearly increase at about 5 to 10 percent."
+    },
+    "paint": {
+      "title": "Business Today, 7 August 2026",
+      "url": "https://businesstoday.in/latest/trends/story/can-landlords-cut-security-deposits-for-repainting-routine-cleaning-what-tenants-should-know-547176-2026-08-07",
+      "note": "Reports a Delhi High Court view that routine painting is ordinarily the landlord's cost."
+    }
+  },
+  "keep": {
+    "rent": "The monthly rent is {rent}.",
+    "deposit": "The {Tenant} pays a refundable security deposit of {deposit}.",
+    "refundDays": "The {Owner} shall refund the deposit within {refundDays} of the {Tenant} moving out.",
+    "lockin": "Both the {Owner} and the {Tenant} agree to a lock-in of {lockin}.",
+    "term": "The term of this agreement is {term}."
+  },
+  "facts": [
+    {
+      "id": "rent",
+      "kind": "money",
+      "when": [
+        "\\brent\\b|licen[cs]e fee|compensation",
+        "month|p\\.m|\\bpm\\b"
+      ],
+      "loose": true,
+      "not": [
+        "deposit",
+        "paint",
+        "clean",
+        "late|delay|overdue",
+        "maintenance (?:charge|of)",
+        "broker",
+        "<RISE>",
+        "penalty"
+      ],
+      "near": "(?:monthly )?(?:rent|licen[cs]e fee|compensation)\\b"
+    },
+    {
+      "id": "deposit",
+      "kind": "money",
+      "when": [
+        "deposit"
+      ],
+      "loose": true,
+      "not": [
+        "paint",
+        "clean",
+        "deduct",
+        "forfeit"
+      ],
+      "near": "deposit"
+    },
+    {
+      "id": "depositStated",
+      "kind": "months",
+      "when": [
+        "deposit",
+        "\\brent\\b|licen[cs]e fee"
+      ],
+      "not": [
+        "paint",
+        "deduct",
+        "forfeit",
+        "lock.?in",
+        "refund|return"
+      ],
+      "near": "deposit"
+    },
+    {
+      "id": "refundDays",
+      "kind": "days",
+      "subject": "deposit",
+      "when": [
+        "refund(?!able (?:security|interest|deposit))|return|repa(?:id|y)|pa(?:id|y) back|give back"
+      ],
+      "near": "within|refund(?!able (?:security|interest|deposit))|return|repa(?:id|y)|pa(?:id|y) back|give back"
+    },
+    {
+      "id": "term",
+      "kind": "months",
+      "when": [
+        "\\bterm\\b|period|tenancy|duration|agreement is for|\\blet\\b|commenc|starting"
+      ],
+      "not": [
+        "notice",
+        "lock.?in",
+        "deposit",
+        "<RISE>",
+        "minimum",
+        "before the end"
+      ],
+      "near": "period of|term of|duration of|term (?:is|shall be)|\\bis for\\b|\\bfor\\b"
+    },
+    {
+      "id": "lockin",
+      "kind": "months",
+      "when": [
+        "lock.?in|minimum (?:stay|period|occupancy)|(?:shall|can|may|will) ?not (?:vacate|terminate|leave|end)|neither (?:side|party)"
+      ],
+      "not": [
+        "notice of"
+      ],
+      "near": "lock.?in|minimum (?:stay|period|occupancy)|(?:shall|can|may|will) ?not (?:vacate|terminate|leave|end)|neither (?:side|party)"
+    },
+    {
+      "id": "lockinPenalty",
+      "kind": "months",
+      "when": [
+        "lock.?in",
+        "(?:pays?|paying|forfeits?) (?:the other (?:side|party) |the <OWNER> |the <TENANT> )?(?:only )?(?:one|two|three|four|\\d+)\\b",
+        "\\brent\\b"
+      ],
+      "near": "\\bpays?\\b|paying|forfeits?"
+    },
+    {
+      "id": "lockinForfeit",
+      "kind": "flag",
+      "when": [
+        "forfeit",
+        "deposit"
+      ]
+    },
+    {
+      "id": "lockinRest",
+      "kind": "flag",
+      "when": [
+        "(?:rent|fee)[^.]{0,40}(?:remaining|unexpired|balance|rest of|remainder)|(?:remaining|unexpired|balance|rest of|remainder)[^.]{0,60}(?:rent|fee|lock.?in)"
+      ],
+      "not": [
+        "refund"
+      ]
+    },
+    {
+      "id": "noticeTenant",
+      "kind": "months",
+      "pick": "after",
+      "when": [
+        "notice"
+      ],
+      "not": [
+        "\\benter|\\bentry|inspect|visit",
+        "<RISE>",
+        "repair",
+        "without (?:any |prior )?notice"
+      ],
+      "near": "\\b<TENANT>s? (?:may|shall|must|will|can|has|wishes|wants|is)\\b|\\beither\\b|both (?:sides|parties)|\\bby the <TENANT>"
+    },
+    {
+      "id": "noticeOwner",
+      "kind": "months",
+      "pick": "after",
+      "when": [
+        "notice"
+      ],
+      "not": [
+        "\\benter|\\bentry|inspect|visit",
+        "<RISE>",
+        "repair",
+        "without (?:any |prior )?notice"
+      ],
+      "near": "\\b<OWNER>s? (?:may|shall|must|will|can|has|wishes|wants|is)\\b|\\beither\\b|both (?:sides|parties)|\\bby the <OWNER>"
+    },
+    {
+      "id": "increase",
+      "kind": "percent",
+      "when": [
+        "<RISE>"
+      ],
+      "near": "<RISE>"
+    },
+    {
+      "id": "latePerDay",
+      "kind": "money",
+      "when": [
+        "late|delay|default|overdue|not paid|fails to pay|after the due|unpaid",
+        "per day|each day|every day|daily|a day"
+      ],
+      "near": "per day|each day|every day|daily|a day"
+    },
+    {
+      "id": "lateFlat",
+      "kind": "money",
+      "when": [
+        "late|delay|overdue|not paid|fails to pay|after the due",
+        "fee|charge|fine|penalty|pay"
+      ],
+      "not": [
+        "per day|each day|every day|daily|a day",
+        "deposit",
+        "paint",
+        "clean"
+      ],
+      "near": "late|delay|fee|charge|fine|penalty"
+    },
+    {
+      "id": "painting",
+      "kind": "money",
+      "when": [
+        "paint"
+      ],
+      "not": [
+        "months?'?s? (?:rent|licen[cs]e fee)[^.]{0,40}paint",
+        "no (?:fixed )?(?:charge|amount|deduction)"
+      ],
+      "near": "paint"
+    },
+    {
+      "id": "paintingMonths",
+      "kind": "months",
+      "when": [
+        "paint",
+        "\\brent\\b|licen[cs]e fee"
+      ],
+      "not": [
+        "no (?:fixed )?(?:charge|amount|deduction)"
+      ],
+      "near": "paint"
+    },
+    {
+      "id": "cleaning",
+      "kind": "money",
+      "when": [
+        "clean"
+      ],
+      "not": [
+        "no (?:fixed )?(?:charge|amount|deduction)"
+      ],
+      "near": "clean"
+    },
+    {
+      "id": "maintenance",
+      "kind": "money",
+      "when": [
+        "maintenance|society|common area",
+        "month"
+      ],
+      "not": [
+        "move.?in|shifting|one.?time",
+        "\\brepair",
+        "(?:borne|paid|payable|met) by the <OWNER>|<OWNER> (?:shall|will|must|agrees to)? ?(?:pays?|bears?)\\b|includ(?:ed|es|ing|ive)[^.]*\\brent\\b|\\brent\\b[^.]*includ(?:es|ing|ive)"
+      ],
+      "near": "maintenance|society|common area"
+    },
+    {
+      "id": "moveInFee",
+      "kind": "money",
+      "when": [
+        "move.?in|shifting|one.?time|joining"
+      ],
+      "near": "move.?in|shifting|one.?time|joining|fee|charge",
+      "not": [
+        "(?:borne|paid|payable|met) by the <OWNER>|<OWNER> (?:shall|will|must|agrees to)? ?(?:pays?|bears?)\\b|includ(?:ed|es|ing|ive)[^.]*\\brent\\b|\\brent\\b[^.]*includ(?:es|ing|ive)"
+      ]
+    },
+    {
+      "id": "agreementCost",
+      "kind": "money",
+      "when": [
+        "stamp duty|registration (?:charge|fee|cost)|agreement (?:charge|fee|cost)|drafting|cost of this agreement"
+      ],
+      "near": "stamp duty|registration|agreement|drafting",
+      "not": [
+        "(?:borne|paid|payable|met) by the <OWNER>|<OWNER> (?:shall|will|must|agrees to)? ?(?:pays?|bears?)\\b|includ(?:ed|es|ing|ive)[^.]*\\brent\\b|\\brent\\b[^.]*includ(?:es|ing|ive)"
+      ]
+    },
+    {
+      "id": "brokerage",
+      "kind": "money",
+      "when": [
+        "broker"
+      ],
+      "near": "broker",
+      "not": [
+        "(?:borne|paid|payable|met) by the <OWNER>|<OWNER> (?:shall|will|must|agrees to)? ?(?:pays?|bears?)\\b|includ(?:ed|es|ing|ive)[^.]*\\brent\\b|\\brent\\b[^.]*includ(?:es|ing|ive)"
+      ]
+    }
+  ],
+  "subjects": [
+    {
+      "id": "deposit",
+      "name": "Deposit",
+      "nameHi": "जमा राशि",
+      "question": "How much of your money do they hold, and when does it come back?",
+      "size": {
+        "base": 11,
+        "fact": "depositMonths",
+        "per": 1.1,
+        "max": 11
+      },
+      "asked": "deposit|advance|refund|money back|get back|deduct|bills? for damage",
+      "heading": "deposit|advance",
+      "body": [
+        [
+          "security deposit|refundable deposit|interest.?free",
+          3
+        ],
+        [
+          "deposit",
+          2
+        ],
+        [
+          "refund",
+          1
+        ],
+        [
+          "(?:returned|refunded|repaid|paid back) (?:within|after|on|only)",
+          2.5
+        ],
+        [
+          "forfeit",
+          0.5
+        ]
+      ],
+      "short": [
+        "{depositMonths} of rent",
+        "{deposit}",
+        "Held by the owner"
+      ],
+      "shortHi": [
+        "{depositMonths} का किराया",
+        "{deposit}",
+        "मालिक के पास"
+      ],
+      "open": "You pay a deposit[[ of {deposit}]][[, as much as {depositMonths} of rent]].[[ It comes back within {refundDays} of moving out.]] Deductions should come with bills.",
+      "openHi": "आप[[ {deposit} की]] जमा राशि देते हैं[[, यानी {depositMonths} का किराया]].[[ घर छोड़ने के {refundDays} के भीतर यह वापस मिलती है।]] कटौती का बिल माँगें।",
+      "missing": {
+        "weight": 2,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about the deposit",
+        "reading": "The agreement does not say how much deposit you pay or when it comes back. If you are handing over any deposit, the paper you sign should say so.",
+        "practice": "A written amount and a refund date are the two lines tenants rely on most at the end.",
+        "ask": "The agreement does not mention the security deposit. Could we add the amount and a refund date?",
+        "titleHi": "जमा राशि के बारे में कुछ नहीं लिखा",
+        "readingHi": "समझौते में यह नहीं लिखा कि जमा राशि कितनी है और कब वापस मिलेगी। अगर आप पैसा दे रहे हैं तो यह कागज़ पर होना चाहिए।",
+        "practiceHi": "घर छोड़ते समय किरायेदार के सबसे ज़्यादा काम यही दो बातें आती हैं: रकम और वापसी की तारीख़।",
+        "askHi": "समझौते में जमा राशि का ज़िक्र नहीं है। क्या हम रकम और वापसी की तारीख़ जोड़ सकते हैं?",
+        "sources": [
+          "mta"
+        ],
+        "heading": "Security deposit",
+        "text": "The {Tenant} pays a refundable security deposit of two months' rent[[, {twoMonthsRent}]]. The {Owner} shall refund the deposit within 15 days of the {Tenant} moving out, after deducting only unpaid dues and the cost of damage beyond normal wear and tear, with bills."
+      }
+    },
+    {
+      "id": "rent",
+      "name": "Rent",
+      "nameHi": "किराया",
+      "question": "What do you pay each month, and when does it go up?",
+      "size": {
+        "base": 13
+      },
+      "asked": "\\brent\\b|increase|hike|go up|late|due date|salary|how much (?:do i pay|is it)",
+      "heading": "\\brent\\b|licen[cs]e fee|payment|increase|escalation|late",
+      "body": [
+        [
+          "monthly rent|rent of|rent is|licen[cs]e fee of|monthly compensation",
+          3
+        ],
+        [
+          "<RISE>",
+          1.5
+        ],
+        [
+          "late (?:fee|charge|payment)|overdue|per day",
+          2.5
+        ],
+        [
+          "\\brent\\b",
+          0.6
+        ],
+        [
+          "on or before",
+          1
+        ]
+      ],
+      "short": [
+        "{rent} a month",
+        "Amount not clear"
+      ],
+      "shortHi": [
+        "{rent} हर महीने",
+        "रकम साफ़ नहीं"
+      ],
+      "open": "You pay[[ {rent} a month]] in rent.[[ It goes up by {increase} when the agreement is renewed.]]",
+      "openHi": "आप[[ हर महीने {rent}]] किराया देते हैं।[[ नवीनीकरण पर यह {increase} बढ़ता है।]]",
+      "missing": {
+        "weight": 2,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about the rent",
+        "reading": "The agreement does not state the monthly rent. Every other number in it depends on this one.",
+        "practice": "The rent, the due date and the yearly increase normally sit together in one clause.",
+        "ask": "The agreement does not state the monthly rent. Could we add the amount, the due date and the yearly increase?",
+        "titleHi": "किराये के बारे में कुछ नहीं लिखा",
+        "readingHi": "समझौते में महीने का किराया नहीं लिखा है। बाकी सारी रकमें इसी पर टिकी हैं।",
+        "practiceHi": "किराया, भुगतान की तारीख़ और सालाना बढ़ोतरी आम तौर पर एक ही शर्त में लिखी जाती हैं।",
+        "askHi": "समझौते में महीने का किराया नहीं लिखा है। क्या हम रकम, तारीख़ और सालाना बढ़ोतरी जोड़ सकते हैं?",
+        "sources": [
+          "ipleaders"
+        ],
+        "heading": "Rent",
+        "text": "The monthly rent is [amount], payable on or before the 5th of each month. If the agreement is renewed, the rent increases by 5%."
+      }
+    },
+    {
+      "id": "lockin",
+      "name": "Lock-in",
+      "nameHi": "लॉक-इन",
+      "question": "How long before you can leave without paying for it?",
+      "size": {
+        "base": 8,
+        "fact": "lockin",
+        "per": 0.75,
+        "max": 12
+      },
+      "asked": "lock.?in|leave early|early exit|break (?:the )?(?:lease|agreement)|minimum|leave in|leave after|shift out|new job",
+      "heading": "lock.?in|minimum",
+      "body": [
+        [
+          "lock.?in",
+          4
+        ],
+        [
+          "minimum (?:stay|period|occupancy)",
+          3
+        ],
+        [
+          "neither (?:side|party)",
+          1.5
+        ],
+        [
+          "(?:shall|can|may) ?not (?:vacate|terminate|leave)",
+          2
+        ],
+        [
+          "unexpired|remaining months",
+          1.5
+        ]
+      ],
+      "short": [
+        "{lockin}",
+        "Length not clear"
+      ],
+      "shortHi": [
+        "{lockin}",
+        "अवधि साफ़ नहीं"
+      ],
+      "open": "You agree to stay[[ at least {lockin}]].[[ Leaving earlier costs {lockinPenalty} of rent.]] After that you only need to give notice.",
+      "openHi": "आप[[ कम से कम {lockin}]] रहने को राज़ी होते हैं।[[ पहले छोड़ने पर {lockinPenalty} का किराया देना होगा।]] उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+      "missing": {
+        "weight": 0,
+        "short": "None written",
+        "shortHi": "कोई शर्त नहीं",
+        "title": "No lock-in clause",
+        "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+        "practice": "If you want to be sure of a home for a few months, a short lock-in that binds both sides can protect you too.",
+        "ask": "The agreement has no lock-in. Could we add a short one that binds both of us, so neither side is surprised in the first three months?",
+        "titleHi": "लॉक-इन की कोई शर्त नहीं",
+        "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+        "practiceHi": "अगर आप कुछ महीनों तक घर पक्का रखना चाहते हैं तो दोनों पक्षों पर लागू छोटा लॉक-इन आपकी भी रक्षा करता है।",
+        "askHi": "समझौते में लॉक-इन नहीं है। क्या हम तीन महीने का छोटा लॉक-इन जोड़ सकते हैं जो हम दोनों पर लागू हो?",
+        "sources": [
+          "ipleaders"
+        ],
+        "heading": "Lock-in",
+        "text": "Both the {Owner} and the {Tenant} agree to a lock-in of three months from the start date. If either side ends the agreement during the lock-in, that side pays one month's rent to the other."
+      }
+    },
+    {
+      "id": "notice",
+      "name": "Notice",
+      "nameHi": "नोटिस",
+      "question": "How much warning do you give, and how much do you get?",
+      "size": {
+        "base": 10,
+        "fact": "noticeTenant",
+        "per": 1.2,
+        "max": 4
+      },
+      "asked": "notice|throw me out|kick(?:ed)? (?:me )?out|evict|ask(?:ed)? (?:me )?to leave|terminate|vacate|how long before",
+      "heading": "notice|terminat|ending|vacat",
+      "body": [
+        [
+          "notice",
+          2
+        ],
+        [
+          "<LEAVE>",
+          1.2
+        ],
+        [
+          "written notice",
+          1
+        ]
+      ],
+      "short": [
+        "{noticeTenant}",
+        "Length not clear"
+      ],
+      "shortHi": [
+        "{noticeTenant}",
+        "अवधि साफ़ नहीं"
+      ],
+      "open": "To leave, you give[[ {noticeTenant} of]] notice.[[ The owner gives you {noticeOwner}.]]",
+      "openHi": "घर छोड़ने के लिए आप[[ {noticeTenant} का]] नोटिस देते हैं।[[ मालिक आपको {noticeOwner} का नोटिस देते हैं।]]",
+      "missing": {
+        "weight": 3,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No notice period",
+        "reading": "The agreement does not say how much warning either side must give. You could be asked to leave with very little time to find another home.",
+        "practice": "One to three months is commonly written in. When a monthly tenancy says nothing, the Transfer of Property Act falls back to fifteen days.",
+        "ask": "The agreement does not mention a notice period. Could we add one month's written notice from either side?",
+        "titleHi": "नोटिस की अवधि नहीं लिखी",
+        "readingHi": "समझौते में यह नहीं लिखा कि किसे कितने दिन पहले बताना है। हो सकता है आपको नया घर ढूँढने का बहुत कम समय मिले।",
+        "practiceHi": "आम तौर पर एक से तीन महीने लिखे जाते हैं। अगर महीने-दर-महीने की किरायेदारी में कुछ न लिखा हो तो संपत्ति अंतरण अधिनियम पंद्रह दिन की बात करता है।",
+        "askHi": "समझौते में नोटिस की अवधि नहीं है। क्या हम दोनों पक्षों के लिए एक महीने का लिखित नोटिस जोड़ सकते हैं?",
+        "sources": [
+          "tpa106",
+          "ipleaders"
+        ],
+        "heading": "Notice",
+        "text": "Either side may end this agreement by giving one month's written notice."
+      }
+    },
+    {
+      "id": "repairs",
+      "name": "Repairs",
+      "nameHi": "मरम्मत",
+      "question": "When something breaks, who pays?",
+      "size": {
+        "base": 11
+      },
+      "asked": "repair|broken?|breaks?|leak|geyser|seepage|wiring|plumb|fix|damp|tap\\b|fan\\b|\\bac\\b",
+      "heading": "repair|maintenance of|upkeep",
+      "body": [
+        [
+          "repair",
+          2.5
+        ],
+        [
+          "structur|seepage|leak|wiring|plumb",
+          1.5
+        ],
+        [
+          "upkeep|fittings|fixtures",
+          0.8
+        ],
+        [
+          "damage",
+          0.5
+        ]
+      ],
+      "short": [
+        "Big ones on the owner"
+      ],
+      "shortHi": [
+        "बड़ी मरम्मत मालिक की"
+      ],
+      "open": "The owner pays for structural and major repairs. You look after the small everyday ones.",
+      "openHi": "ढाँचे की और बड़ी मरम्मत मालिक कराते हैं। रोज़ की छोटी मरम्मत आप देखते हैं।",
+      "missing": {
+        "weight": 2,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about repairs",
+        "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+        "practice": "The Model Tenancy Act puts structure, pipes, wiring and whitewashing with the landlord, and taps, switches and locks with the tenant, unless the agreement says otherwise. It applies only where a state has adopted it.",
+        "ask": "The agreement does not say who handles repairs. Could we add that you take care of structural and major repairs, and I take care of small ones?",
+        "titleHi": "मरम्मत के बारे में कुछ नहीं लिखा",
+        "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+        "practiceHi": "मॉडल टेनेंसी एक्ट में ढाँचा, पाइप, वायरिंग और पुताई मालिक की ओर, और नल, स्विच, ताले किरायेदार की ओर रखे गए हैं, जब तक समझौते में कुछ और न लिखा हो। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+        "askHi": "समझौते में मरम्मत का ज़िक्र नहीं है। क्या हम जोड़ सकते हैं कि ढाँचे की और बड़ी मरम्मत आप कराएँगे और छोटी मैं?",
+        "sources": [
+          "mta",
+          "prs"
+        ],
+        "heading": "Repairs",
+        "text": "The {Owner} shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring, at the {Owner}'s cost. The {Tenant} takes care of minor day-to-day repairs."
+      }
+    },
+    {
+      "id": "house",
+      "name": "Visitors",
+      "nameHi": "मेहमान और नियम",
+      "question": "Who can come over, and what rules do you live by?",
+      "size": {
+        "base": 8
+      },
+      "asked": "guest|visitor|parents?|friends?|family|girlfriend|boyfriend|partner|stay over|overnight|party|parties|pets?\\b|dog|cat\\b|cook|smok|sublet|flatmate|roommate",
+      "heading": "visitor|guest|house rule|\\buse\\b|conduct|restriction",
+      "body": [
+        [
+          "guest|visitor",
+          3
+        ],
+        [
+          "house rules|society rules|rules of the",
+          2.5
+        ],
+        [
+          "\\bpets?\\b|smok|bachelor|unmarried|non.?veg|\\bmeat\\b",
+          2
+        ],
+        [
+          "overnight",
+          1.5
+        ],
+        [
+          "nuisance|noise|party|parties at",
+          1
+        ],
+        [
+          "residential (?:use|purpose)",
+          1
+        ]
+      ],
+      "short": [
+        "Guests are welcome"
+      ],
+      "shortHi": [
+        "मेहमान आ सकते हैं"
+      ],
+      "open": "You can have guests, and live normally in your home. The building's own rules still apply.",
+      "openHi": "आपके मेहमान आ सकते हैं और आप अपने घर में सामान्य ढंग से रह सकते हैं। सोसायटी के नियम फिर भी लागू हैं।",
+      "missing": {
+        "weight": 0,
+        "short": "No rules written",
+        "shortHi": "कोई नियम नहीं",
+        "title": "No house rules",
+        "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+        "practice": "One line saying guests are allowed avoids most later arguments.",
+        "ask": "The agreement does not mention guests. Could we add a line saying family and friends may visit and stay for short periods?",
+        "titleHi": "घर के नियम नहीं लिखे",
+        "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+        "practiceHi": "एक पंक्ति कि मेहमान आ सकते हैं, बाद की ज़्यादातर बहस बचा देती है।",
+        "askHi": "समझौते में मेहमानों का ज़िक्र नहीं है। क्या हम एक पंक्ति जोड़ सकते हैं कि परिवार और दोस्त आ सकते हैं और कुछ दिन रुक सकते हैं?",
+        "sources": [],
+        "heading": "Visitors",
+        "text": "The {Tenant}'s family and guests may visit and stay for short periods. The {Tenant} follows the published rules of the building."
+      }
+    },
+    {
+      "id": "entry",
+      "name": "Entry",
+      "nameHi": "मालिक का आना",
+      "question": "When can the owner walk into your home?",
+      "size": {
+        "base": 8
+      },
+      "asked": "enter|come in|walk in|inspect|keys?\\b|privacy|landlord visit|owner visit|owner come|without telling",
+      "heading": "entry|inspection by|access|right to enter",
+      "body": [
+        [
+          "\\benter|\\bentry",
+          3
+        ],
+        [
+          "<OWNER>[^.]{0,60}(?:inspect|visit|access)",
+          3
+        ],
+        [
+          "duplicate key|spare key|set of keys",
+          2.5
+        ],
+        [
+          "hours'? (?:prior |written )?notice|prior intimation",
+          1
+        ]
+      ],
+      "short": [
+        "With a day's notice"
+      ],
+      "shortHi": [
+        "एक दिन पहले बताकर"
+      ],
+      "open": "The owner tells you first, then comes at a reasonable hour. Emergencies are the exception.",
+      "openHi": "मालिक पहले बताते हैं, फिर ठीक समय पर आते हैं। आपात स्थिति इसका अपवाद है।",
+      "missing": {
+        "weight": 1,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about the owner's visits",
+        "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+        "practice": "The Model Tenancy Act asks for a notice at least 24 hours before, and no entry before sunrise or after sunset, except in an emergency. It applies only where a state has adopted it.",
+        "ask": "The agreement does not say when you may visit the flat. Could we add 24 hours' notice, except in an emergency?",
+        "titleHi": "मालिक के आने के बारे में कुछ नहीं लिखा",
+        "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+        "practiceHi": "मॉडल टेनेंसी एक्ट में कम से कम 24 घंटे पहले सूचना की बात है, और सूर्योदय से पहले या सूर्यास्त के बाद प्रवेश नहीं, आपात स्थिति को छोड़कर। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+        "askHi": "समझौते में यह नहीं लिखा कि आप घर कब देखने आ सकते हैं। क्या हम 24 घंटे पहले सूचना की बात जोड़ सकते हैं, आपात स्थिति को छोड़कर?",
+        "sources": [
+          "mta",
+          "prs"
+        ],
+        "heading": "Entry",
+        "text": "The {Owner} may enter the premises between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency."
+      }
+    },
+    {
+      "id": "bills",
+      "name": "Bills",
+      "nameHi": "बिल",
+      "question": "What do you pay on top of the rent?",
+      "size": {
+        "base": 9
+      },
+      "asked": "bills?\\b|electric|water|\\bgas\\b|maintenance|society|internet|wifi|power cut|cut off",
+      "heading": "bill|electric|water|maintenance charge|utilities|society charge",
+      "body": [
+        [
+          "electric|power bill|meter",
+          2.5
+        ],
+        [
+          "water (?:charge|bill|suppl)",
+          2
+        ],
+        [
+          "\\bgas\\b|internet|utilit",
+          1.5
+        ],
+        [
+          "maintenance charge|society (?:charge|maintenance)|property tax",
+          2.5
+        ],
+        [
+          "\\bbills?\\b",
+          1
+        ]
+      ],
+      "short": [
+        "{maintenance} a month and the meter",
+        "By the meter"
+      ],
+      "shortHi": [
+        "{maintenance} महीना और मीटर",
+        "मीटर के हिसाब से"
+      ],
+      "open": "You pay for the electricity and water you use.[[ Building maintenance is {maintenance} a month.]]",
+      "openHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।[[ सोसायटी का रखरखाव {maintenance} महीना है।]]",
+      "missing": {
+        "weight": 3,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about bills",
+        "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+        "practice": "Usually the tenant pays metered bills. Society maintenance and property tax are worth asking about, because either side may be paying them.",
+        "ask": "The agreement does not mention bills. Could we add who pays for electricity, water and society maintenance, and how much the maintenance is?",
+        "titleHi": "बिलों के बारे में कुछ नहीं लिखा",
+        "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+        "practiceHi": "आम तौर पर मीटर वाले बिल किरायेदार देते हैं। सोसायटी का रखरखाव और संपत्ति कर पूछने लायक़ हैं, क्योंकि इन्हें कोई भी पक्ष दे रहा हो सकता है।",
+        "askHi": "समझौते में बिलों का ज़िक्र नहीं है। क्या हम जोड़ सकते हैं कि बिजली, पानी और सोसायटी का रखरखाव कौन देगा, और रखरखाव कितना है?",
+        "sources": [],
+        "heading": "Bills",
+        "text": "The {Tenant} pays electricity and water bills by meter reading. Society maintenance charges and property tax are paid by the {Owner}."
+      }
+    },
+    {
+      "id": "handover",
+      "name": "Handover",
+      "nameHi": "घर लौटाना",
+      "question": "What happens on the day you give back the keys?",
+      "size": {
+        "base": 10,
+        "fact": "paintingShare",
+        "per": 3,
+        "max": 2
+      },
+      "asked": "paint|clean|move out|moving out|hand ?over|wear and tear|scratch|photos?|inventory|last day|condition",
+      "heading": "hand.?over|handing over|vacant possession|condition|inventory|moving out|painting",
+      "body": [
+        [
+          "hand(?:ing)?.?over|handed over",
+          2.5
+        ],
+        [
+          "vacant possession|peaceful possession",
+          2.5
+        ],
+        [
+          "paint|whitewash",
+          3
+        ],
+        [
+          "inventory|list of (?:items|fittings|furniture)|photograph|video",
+          2.5
+        ],
+        [
+          "wear and tear",
+          1.5
+        ],
+        [
+          "deep clean|cleaning charge",
+          2
+        ]
+      ],
+      "short": [
+        "Checked together"
+      ],
+      "shortHi": [
+        "साथ मिलकर जाँच"
+      ],
+      "open": "You check the flat together at the start and at the end. Normal wear and tear is not your bill.",
+      "openHi": "शुरू और आख़िर में आप दोनों साथ मिलकर घर देखते हैं। सामान्य घिसावट का ख़र्च आपका नहीं है।",
+      "missing": {
+        "weight": 2,
+        "short": "Not written down",
+        "shortHi": "लिखा नहीं है",
+        "title": "No clause about handing back the flat",
+        "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+        "practice": "Take photos on the first day and attach a list of fittings. The Transfer of Property Act expects the home back as it was, apart from reasonable wear and tear, unless the agreement says otherwise.",
+        "ask": "The agreement does not cover the handover. Could we add a joint inspection with photos on the first and last day?",
+        "titleHi": "घर लौटाने के बारे में कुछ नहीं लिखा",
+        "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+        "practiceHi": "पहले दिन तस्वीरें लें और सामान की सूची साथ लगाएँ। संपत्ति अंतरण अधिनियम के अनुसार घर वैसा ही लौटाना होता है जैसा मिला था, सामान्य घिसावट को छोड़कर, जब तक समझौते में कुछ और न लिखा हो।",
+        "askHi": "समझौते में घर लौटाने की बात नहीं है। क्या हम पहले और आख़िरी दिन तस्वीरों के साथ मिलकर जाँच जोड़ सकते हैं?",
+        "sources": [
+          "tpa108"
+        ],
+        "heading": "Handover",
+        "text": "Both sides inspect the premises together on the first and the last day and sign a list of fittings with photographs. The {Tenant} is not charged for normal wear and tear."
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "deposit-very-high",
+      "subject": "deposit",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "fact": "depositMonths",
+          "op": "gt",
+          "value": 3
+        }
+      ],
+      "short": "{depositMonths} of rent",
+      "shortHi": "{depositMonths} का किराया",
+      "title": "The deposit is {depositMonths} of rent",
+      "reading": "You hand over {deposit} before you move in, and it stays with the owner until you leave. The larger it is, the more you depend on their goodwill at the end.",
+      "practice": "Deposits vary a lot by city. The Model Tenancy Act limits a home deposit to two months' rent, but only where a state has adopted it. Asking for less is normal.",
+      "ask": "The deposit is {deposit}, which is {depositMonths} of rent. Could we bring it down to two months, {twoMonthsRent}?",
+      "titleHi": "जमा राशि {depositMonths} के किराये जितनी है",
+      "readingHi": "घर में आने से पहले आप {deposit} देते हैं और यह आपके जाने तक मालिक के पास रहता है। रकम जितनी बड़ी, आख़िर में आप उतने ही उनकी मर्ज़ी पर निर्भर।",
+      "practiceHi": "जमा राशि हर शहर में अलग होती है। मॉडल टेनेंसी एक्ट घर के लिए दो महीने की सीमा रखता है, पर सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है। कम करने को कहना आम बात है।",
+      "askHi": "जमा राशि {deposit} है, यानी {depositMonths} का किराया। क्या इसे दो महीने, {twoMonthsRent}, किया जा सकता है?",
+      "sources": [
+        "mta",
+        "pib"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant} pays a refundable security deposit of two months' rent, {twoMonthsRent}."
+      }
+    },
+    {
+      "id": "deposit-high",
+      "subject": "deposit",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "fact": "depositMonths",
+          "op": "gt",
+          "value": 2
+        },
+        {
+          "fact": "depositMonths",
+          "op": "lte",
+          "value": 3
+        }
+      ],
+      "short": "{depositMonths} of rent",
+      "shortHi": "{depositMonths} का किराया",
+      "title": "The deposit is a little high",
+      "reading": "You hand over {deposit}, as much as {depositMonths} of rent, and get it back when you leave.",
+      "practice": "Two to three months is common in many cities. The Model Tenancy Act limits it to two, only where a state has adopted it.",
+      "ask": "The deposit is {deposit}. Could we make it two months' rent, {twoMonthsRent}?",
+      "titleHi": "जमा राशि थोड़ी ज़्यादा है",
+      "readingHi": "आप {deposit} देते हैं, यानी {depositMonths} का किराया, और जाते समय वापस पाते हैं।",
+      "practiceHi": "कई शहरों में दो से तीन महीने आम है। मॉडल टेनेंसी एक्ट दो महीने की सीमा रखता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "जमा राशि {deposit} है। क्या इसे दो महीने का किराया, {twoMonthsRent}, किया जा सकता है?",
+      "sources": [
+        "mta"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant} pays a refundable security deposit of two months' rent, {twoMonthsRent}."
+      }
+    },
+    {
+      "id": "deposit-discretion",
+      "subject": "deposit",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "has": "(?:deduct|adjust|withhold|retain)[^.]*(?:discretion|deems? fit|thinks? fit|may decide|any amount|without (?:bills?|explanation|giving))|(?:discretion|deems? fit)[^.]*(?:deduct|adjust|withhold|retain)"
+        }
+      ],
+      "short": "Deductions without bills",
+      "shortHi": "बिना बिल कटौती",
+      "title": "The owner decides the deductions alone",
+      "reading": "The owner can cut any amount from your deposit without showing you a bill. You would have nothing to argue with.",
+      "practice": "Ask for two limits: only unpaid dues and real damage, and always with bills.",
+      "ask": "The deposit clause lets deductions be made without bills. Could we limit them to unpaid dues and damage beyond normal wear, with bills?",
+      "titleHi": "कटौती सिर्फ़ मालिक तय करते हैं",
+      "readingHi": "मालिक बिना बिल दिखाए आपकी जमा राशि से कोई भी रकम काट सकते हैं। आपके पास कहने को कुछ नहीं रहेगा।",
+      "practiceHi": "दो सीमाएँ माँगें: सिर्फ़ बकाया और असली नुकसान, और हमेशा बिल के साथ।",
+      "askHi": "जमा राशि की शर्त में बिना बिल कटौती हो सकती है। क्या इसे बकाया और सामान्य घिसावट से ज़्यादा नुकसान तक, बिल के साथ, सीमित कर सकते हैं?",
+      "sources": [
+        "paint"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Only unpaid dues and the cost of damage beyond normal wear and tear may be deducted from the deposit, with bills."
+      }
+    },
+    {
+      "id": "deposit-waits",
+      "subject": "deposit",
+      "verdict": "shut",
+      "weight": 2,
+      "when": [
+        {
+          "has": "(?:refund|return|repa(?:id|y)|pa(?:id|y) back)[^.]*(?:after|once|until|when|subject to)[^.]*(?:new tenant|next tenant|re-?let|re-?rent|\\bsold\\b)"
+        }
+      ],
+      "short": "Refund waits for a new tenant",
+      "shortHi": "नया किरायेदार मिलने पर वापसी",
+      "title": "Your refund waits for the next tenant",
+      "reading": "You get the deposit back only once the flat is let again. You have no say in how long that takes.",
+      "practice": "A window of 15 to 30 days after you move out is commonly written in.",
+      "ask": "The deposit comes back only after a new tenant is found. Could we change that to within 15 days of my moving out?",
+      "titleHi": "जमा राशि की वापसी अगले किरायेदार पर टिकी है",
+      "readingHi": "घर दोबारा किराये पर चढ़ने के बाद ही जमा राशि मिलेगी। इसमें कितना समय लगे, यह आपके हाथ में नहीं है।",
+      "practiceHi": "आम तौर पर घर छोड़ने के 15 से 30 दिन के भीतर की बात लिखी जाती है।",
+      "askHi": "नया किरायेदार मिलने पर ही जमा राशि लौटेगी। क्या इसे मेरे घर छोड़ने के 15 दिन के भीतर कर सकते हैं?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Owner} shall refund the deposit within 15 days of the {Tenant} moving out."
+      }
+    },
+    {
+      "id": "deposit-no-date",
+      "subject": "deposit",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "found": "deposit"
+        },
+        {
+          "lacks": "new tenant|next tenant|re-?let|re-?rent|\\bsold\\b"
+        },
+        {
+          "lacks": "(?:refund|return|repa(?:id|y)|pa(?:id|y) back|give back)[^.]*(?:within|on the (?:day|date|same)|at the time of|same day|\\d+ days)|within[^.]*(?:refund|return|repa(?:id|y))"
+        }
+      ],
+      "short": "No refund date",
+      "shortHi": "वापसी की तारीख़ नहीं",
+      "title": "No date for getting the deposit back",
+      "reading": "The agreement says you pay a deposit. It does not say by when you get it back, so the owner can take as long as they like.",
+      "practice": "A window of 15 to 30 days is commonly written in. The Model Tenancy Act says the same day you hand over the flat, only where a state has adopted it.",
+      "ask": "Could we add a date for returning the deposit, within 15 days of my moving out?",
+      "titleHi": "जमा राशि कब लौटेगी, यह नहीं लिखा",
+      "readingHi": "समझौते में जमा राशि देने की बात है, पर कब तक वापस मिलेगी यह नहीं लिखा। मालिक जितना चाहें समय ले सकते हैं।",
+      "practiceHi": "आम तौर पर 15 से 30 दिन लिखे जाते हैं। मॉडल टेनेंसी एक्ट घर सौंपने वाले दिन ही लौटाने की बात करता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "क्या हम जमा राशि लौटाने की तारीख़ जोड़ सकते हैं, मेरे घर छोड़ने के 15 दिन के भीतर?",
+      "sources": [
+        "ipleaders",
+        "mta"
+      ],
+      "fix": {
+        "mode": "append",
+        "text": "The {Owner} shall refund the deposit within 15 days of the {Tenant} moving out."
+      }
+    },
+    {
+      "id": "deposit-forfeit",
+      "subject": "deposit",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "has": "forfeit|non.?refundable|not be (?:refunded|returned)"
+        }
+      ],
+      "short": "Can be kept in full",
+      "shortHi": "पूरी रकम जा सकती है",
+      "title": "You can lose the whole deposit",
+      "reading": "One breach of the agreement, and the owner keeps all of your deposit, whatever the real loss was.",
+      "practice": "Ask for deductions that match the real cost, with bills.",
+      "ask": "The agreement lets the full deposit be kept. Could we change this to deductions for the actual cost, with bills?",
+      "titleHi": "पूरी जमा राशि जा सकती है",
+      "readingHi": "एक शर्त टूटी और मालिक पूरी जमा राशि रख सकते हैं, असली नुकसान चाहे जितना हो।",
+      "practiceHi": "कहें कि कटौती असली ख़र्च के बराबर हो, बिल के साथ।",
+      "askHi": "समझौते में पूरी जमा राशि रखने की बात है। क्या इसे असली ख़र्च की कटौती, बिल के साथ, कर सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "Any deduction from the deposit shall match the actual cost and come with bills."
+      }
+    },
+    {
+      "id": "rent-steep-increase",
+      "subject": "rent",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "fact": "increase",
+          "op": "gt",
+          "value": 10
+        }
+      ],
+      "short": "Up {increase} a year",
+      "shortHi": "हर साल {increase} ज़्यादा",
+      "title": "The rent goes up by {increase}",
+      "reading": "If you renew, the rent rises from {rent} to {rentAfterIncrease} a month. That is {increaseYear} more over a year.",
+      "practice": "About 5 to 10 percent a year is usual for homes.",
+      "ask": "The rent goes up by {increase} on renewal. Could we agree on 5%?",
+      "titleHi": "किराया {increase} बढ़ता है",
+      "readingHi": "नवीनीकरण पर किराया {rent} से {rentAfterIncrease} महीना हो जाएगा। साल भर में यह {increaseYear} ज़्यादा है।",
+      "practiceHi": "घरों के लिए साल में लगभग 5 से 10 प्रतिशत आम है।",
+      "askHi": "नवीनीकरण पर किराया {increase} बढ़ता है। क्या हम 5% पर राज़ी हो सकते हैं?",
+      "sources": [
+        "nobroker",
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "If the agreement is renewed, the rent increases by 5%."
+      }
+    },
+    {
+      "id": "rent-open-increase",
+      "subject": "rent",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "has": "<RISE>[^.]*(?:discretion|at any time|deems? fit|thinks? fit|market rate|as (?:decided|fixed|determined) by)|(?:discretion|at any time)[^.]*<RISE>"
+        }
+      ],
+      "short": "Can rise any time",
+      "shortHi": "कभी भी बढ़ सकता है",
+      "title": "The rent can go up whenever the owner decides",
+      "reading": "There is no fixed number and no fixed date. You cannot plan for a rent you cannot see.",
+      "practice": "A clear percentage, once a year, is the usual way to write it. About 5 to 10 percent is common.",
+      "ask": "The rent can be changed at any time. Could we write a fixed increase instead, 5% on renewal?",
+      "titleHi": "मालिक जब चाहें किराया बढ़ा सकते हैं",
+      "readingHi": "न कोई तय रकम है, न तय तारीख़। जो किराया दिखता ही नहीं, उसकी तैयारी नहीं हो सकती।",
+      "practiceHi": "साल में एक बार, साफ़ प्रतिशत, यही आम तरीक़ा है। लगभग 5 से 10 प्रतिशत आम है।",
+      "askHi": "किराया कभी भी बदला जा सकता है। क्या हम तय बढ़ोतरी लिख सकते हैं, नवीनीकरण पर 5%?",
+      "sources": [
+        "nobroker",
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "If the agreement is renewed, the rent increases by 5%. The rent does not change before that."
+      }
+    },
+    {
+      "id": "rent-late-fee-steep",
+      "subject": "rent",
+      "verdict": "shut",
+      "weight": 2,
+      "when": [
+        {
+          "fact": "lateShare",
+          "op": "gt",
+          "value": 20
+        }
+      ],
+      "short": "Late fee {latePerDay} a day",
+      "shortHi": "देरी पर {latePerDay} रोज़",
+      "title": "A late payment grows by {latePerDay} a day",
+      "reading": "Pay ten days late and you owe {lateTenDays} on top of the rent. One delayed salary could cost you that.",
+      "practice": "Ask for a few days of grace and one fixed late fee.",
+      "ask": "The late fee is {latePerDay} a day. Could we make it a single fee of ₹500 after the 10th?",
+      "titleHi": "देरी पर हर दिन {latePerDay} जुड़ता है",
+      "readingHi": "दस दिन की देरी पर किराये के ऊपर {lateTenDays} देना होगा। एक बार वेतन देर से आया तो इतना ख़र्च।",
+      "practiceHi": "कुछ दिन की छूट और एक तय शुल्क माँगें।",
+      "askHi": "देरी का शुल्क {latePerDay} रोज़ है। क्या इसे 10 तारीख़ के बाद एक बार का ₹500 कर सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "If the rent is paid after the 10th of the month, a single late fee of ₹500 applies."
+      }
+    },
+    {
+      "id": "lockin-long",
+      "subject": "lockin",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "fact": "lockin",
+          "op": "gt",
+          "value": 6
+        }
+      ],
+      "short": "{lockin}, no early exit",
+      "shortHi": "{lockin}, पहले नहीं जा सकते",
+      "title": "You are locked in for {lockin}",
+      "reading": "A new job, a sick parent, a bad neighbour: none of it lets you leave early for free. In this agreement the lock-in is {lockin}[[ out of a term of {term}]].",
+      "practice": "Shorter lock-ins that bind both sides are easier to live with. Six months or less is often seen for homes, so ask for three.",
+      "ask": "The lock-in is {lockin}. Could we make it three months, for both of us?",
+      "titleHi": "आप {lockin} तक बँधे हैं",
+      "readingHi": "नई नौकरी, घर में बीमारी या ख़राब पड़ोस, कुछ भी हो, बिना ख़र्च आप पहले नहीं जा सकते। यहाँ लॉक-इन {lockin} का है[[, जबकि समझौता {term} का है]]।",
+      "practiceHi": "दोनों पक्षों पर लागू छोटा लॉक-इन आसान रहता है। घरों में छह महीने या उससे कम अक्सर दिखता है, इसलिए तीन महीने माँगें।",
+      "askHi": "लॉक-इन {lockin} का है। क्या इसे हम दोनों के लिए तीन महीने कर सकते हैं?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Both the {Owner} and the {Tenant} agree to a lock-in of three months from the start date."
+      }
+    },
+    {
+      "id": "lockin-forfeit",
+      "subject": "lockin",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "has": "forfeit|(?:rent|fee)[^.]{0,40}(?:remaining|unexpired|balance|rest of|remainder)"
+        }
+      ],
+      "short": "Leaving early is costly",
+      "shortHi": "पहले जाना महँगा",
+      "title": "Leaving early costs you heavily",
+      "reading": "If you leave before the lock-in ends you pay for months you will not live here, or lose your deposit, or both. Use the month slider on the plan page to see the figure.",
+      "practice": "A fixed charge of one month's rent is easier to accept than open-ended payments.",
+      "ask": "If I have to leave during the lock-in, could the charge be one month's rent instead of the full amount?",
+      "titleHi": "जल्दी जाना बहुत महँगा है",
+      "readingHi": "लॉक-इन से पहले गए तो उन महीनों का पैसा देना होगा जिनमें आप यहाँ रहेंगे ही नहीं, या जमा राशि जाएगी, या दोनों। रकम देखने के लिए महीनों वाला स्लाइडर चलाएँ।",
+      "practiceHi": "एक महीने के किराये का तय शुल्क, खुले ख़र्च से बेहतर है।",
+      "askHi": "अगर लॉक-इन में जाना पड़े तो क्या पूरी रकम की जगह एक महीने का किराया लिया जा सकता है?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "If either side ends the agreement during the lock-in, that side pays one month's rent to the other."
+      }
+    },
+    {
+      "id": "lockin-one-way",
+      "subject": "lockin",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "fact": "lockin",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "fact": "lockin",
+          "op": "lte",
+          "value": 6
+        },
+        {
+          "lacks": "either|both|neither|<OWNER>"
+        }
+      ],
+      "short": "Binds only you",
+      "shortHi": "सिर्फ़ आप पर लागू",
+      "title": "The lock-in binds only you",
+      "reading": "You must stay {lockin}. Nothing says the owner has to keep you that long.",
+      "practice": "A lock-in is a promise. Ask for it to go both ways.",
+      "ask": "The lock-in applies only to me. Could we make it apply to both of us?",
+      "titleHi": "लॉक-इन सिर्फ़ आप पर लागू है",
+      "readingHi": "आपको {lockin} रहना ही है। मालिक आपको तब तक रखेंगे, यह कहीं नहीं लिखा।",
+      "practiceHi": "लॉक-इन एक वादा है। कहें कि यह दोनों तरफ़ से हो।",
+      "askHi": "लॉक-इन सिर्फ़ मुझ पर लागू है। क्या इसे हम दोनों पर लागू कर सकते हैं?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "append",
+        "text": "The lock-in binds both the {Owner} and the {Tenant}."
+      }
+    },
+    {
+      "id": "notice-uneven",
+      "subject": "notice",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "fact": "noticeTenant",
+          "op": "gtFact",
+          "fact2": "noticeOwner"
+        }
+      ],
+      "short": "You {noticeTenant}, owner {noticeOwner}",
+      "shortHi": "आप {noticeTenant}, मालिक {noticeOwner}",
+      "title": "You give {noticeTenant}. The owner gives {noticeOwner}.",
+      "reading": "If you want to leave, you must say so {noticeTenant} ahead or pay for that time. If the owner wants you out, you have {noticeOwner} to find a new home.",
+      "practice": "The same notice on both sides is the simplest thing to ask for. One to three months is commonly written in.",
+      "ask": "I give {noticeTenant} of notice and you give {noticeOwner}. Could we make it one month for both of us?",
+      "titleHi": "आप {noticeTenant} पहले बताएँ, मालिक {noticeOwner} पहले",
+      "readingHi": "आपको जाना हो तो {noticeTenant} पहले बताना होगा या उतने समय का पैसा देना होगा। मालिक निकालना चाहें तो नया घर ढूँढने को आपके पास {noticeOwner} होंगे।",
+      "practiceHi": "दोनों तरफ़ बराबर नोटिस माँगना सबसे सीधी बात है। एक से तीन महीने आम तौर पर लिखे जाते हैं।",
+      "askHi": "मुझे {noticeTenant} का नोटिस देना है और आपको {noticeOwner} का। क्या इसे हम दोनों के लिए एक महीना कर सकते हैं?",
+      "sources": [
+        "ipleaders",
+        "tpa106"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+      }
+    },
+    {
+      "id": "notice-long",
+      "subject": "notice",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "fact": "noticeTenant",
+          "op": "gt",
+          "value": 2
+        }
+      ],
+      "short": "{noticeTenant} is long",
+      "shortHi": "{noticeTenant} लंबा है",
+      "title": "{noticeTenant} of notice is long",
+      "reading": "You have to know you are leaving {noticeTenant} before you go. Most job changes come with less warning than that.",
+      "practice": "One to three months is commonly written in. One is easier to keep.",
+      "ask": "The notice period is {noticeTenant}. Could we make it one month?",
+      "titleHi": "{noticeTenant} का नोटिस लंबा है",
+      "readingHi": "आपको जाने से {noticeTenant} पहले पता होना चाहिए कि आप जा रहे हैं। नौकरी बदलने में भी इतना समय कम ही मिलता है।",
+      "practiceHi": "एक से तीन महीने आम तौर पर लिखे जाते हैं। एक महीना निभाना आसान है।",
+      "askHi": "नोटिस {noticeTenant} का है। क्या इसे एक महीना कर सकते हैं?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+      }
+    },
+    {
+      "id": "notice-none-for-you",
+      "subject": "notice",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "has": "<OWNER>[^.]*<LEAVE>[^.]*(?:at any time|without (?:any |prior |giving )*(?:notice|reason)|immediately|forthwith)|<OWNER>[^.]*(?:at any time|immediately|forthwith)[^.]*<LEAVE>",
+          "not": "<TENANT>[^.]*(?:breach|fails|default|non.?payment)"
+        }
+      ],
+      "short": "Owner can end it any day",
+      "shortHi": "मालिक कभी भी ख़त्म करें",
+      "title": "The owner can end this without warning",
+      "reading": "Nothing protects you from being asked to leave today.",
+      "practice": "Ask for a written notice period that is the same for both sides.",
+      "ask": "The agreement can be ended without notice to me. Could we add one month's written notice from either side?",
+      "titleHi": "मालिक बिना बताए इसे ख़त्म कर सकते हैं",
+      "readingHi": "आज ही घर छोड़ने को कहा जाए तो आपके पास कोई बचाव नहीं है।",
+      "practiceHi": "लिखित नोटिस की अवधि माँगें जो दोनों पक्षों के लिए बराबर हो।",
+      "askHi": "मुझे नोटिस दिए बिना समझौता ख़त्म हो सकता है। क्या हम दोनों पक्षों के लिए एक महीने का लिखित नोटिस जोड़ सकते हैं?",
+      "sources": [
+        "tpa106",
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+      }
+    },
+    {
+      "id": "notice-owner-silent",
+      "subject": "notice",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "fact": "noticeTenant",
+          "op": "gt",
+          "value": 0
+        },
+        {
+          "unknown": "noticeOwner"
+        },
+        {
+          "lacks": "<OWNER>[^.]*<LEAVE>[^.]*(?:at any time|without|immediately|forthwith)"
+        }
+      ],
+      "short": "Only yours is written",
+      "shortHi": "सिर्फ़ आपका लिखा है",
+      "title": "It says what you give, not what you get",
+      "reading": "You give {noticeTenant} of notice. The agreement does not say how much warning the owner gives you.",
+      "practice": "Ask for the same notice on both sides.",
+      "ask": "Only my notice period is written. Could we add that you also give one month's notice?",
+      "titleHi": "आपको क्या देना है लिखा है, क्या मिलेगा नहीं",
+      "readingHi": "आप {noticeTenant} का नोटिस देते हैं। मालिक आपको कितना पहले बताएँगे, यह नहीं लिखा।",
+      "practiceHi": "दोनों तरफ़ बराबर नोटिस माँगें।",
+      "askHi": "सिर्फ़ मेरे नोटिस की अवधि लिखी है। क्या हम जोड़ सकते हैं कि आप भी एक महीने का नोटिस देंगे?",
+      "sources": [
+        "ipleaders"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+      }
+    },
+    {
+      "id": "repairs-all-yours",
+      "subject": "repairs",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "has": "<TENANT>[^.]*\\b(?:all|any|every)\\b[^.]*(?:repair|maintenance)|<TENANT>[^.]*(?:structur|seepage|wiring|major)",
+          "not": "minor|small|day.to.day|caused by|<OWNER>[^.]*(?:shall|will|must)[^.]*(?:repair|structur)"
+        }
+      ],
+      "short": "Every repair is yours",
+      "shortHi": "हर मरम्मत आपकी",
+      "title": "Every repair is on you",
+      "reading": "A leaking roof, old wiring, seepage in a wall you did not build: under this clause you pay to fix it, and the owner keeps the result.",
+      "practice": "The Model Tenancy Act puts structure, pipes, wiring and whitewashing with the landlord unless the agreement says otherwise. It applies only where a state has adopted it.",
+      "ask": "All repairs are on me in this draft. Could you take structural and major repairs, and I take the small ones?",
+      "titleHi": "हर मरम्मत आपके ज़िम्मे है",
+      "readingHi": "छत टपके, पुरानी वायरिंग जले या दीवार में सीलन आए, इस शर्त में ठीक आप कराएँगे और फ़ायदा मालिक का रहेगा।",
+      "practiceHi": "मॉडल टेनेंसी एक्ट में ढाँचा, पाइप, वायरिंग और पुताई मालिक की ओर हैं, जब तक समझौते में कुछ और न लिखा हो। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "इस मसौदे में सारी मरम्मत मेरे ज़िम्मे है। क्या ढाँचे की और बड़ी मरम्मत आप और छोटी मैं करा सकता हूँ?",
+      "sources": [
+        "mta",
+        "prs"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Owner} shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring, at the {Owner}'s cost. The {Tenant} takes care of minor day-to-day repairs."
+      }
+    },
+    {
+      "id": "repairs-big-silent",
+      "subject": "repairs",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "lacks": "structur|seepage|wiring|major|<OWNER>[^.]*repair"
+        },
+        {
+          "lacks": "<TENANT>[^.]*\\b(?:all|any|every)\\b[^.]*(?:repair|maintenance)"
+        }
+      ],
+      "short": "Big repairs not covered",
+      "shortHi": "बड़ी मरम्मत नहीं लिखी",
+      "title": "Nobody is named for the big repairs",
+      "reading": "The clause covers small repairs and stays quiet about seepage, pipes and wiring. Those are the expensive ones.",
+      "practice": "Ask for one sentence that puts structural and major repairs with the owner.",
+      "ask": "The repairs clause does not mention big repairs. Could we add that structural and major repairs are yours?",
+      "titleHi": "बड़ी मरम्मत के लिए किसी का नाम नहीं",
+      "readingHi": "शर्त में छोटी मरम्मत है, पर सीलन, पाइप और वायरिंग पर चुप्पी है। महँगी यही होती हैं।",
+      "practiceHi": "एक वाक्य माँगें जो ढाँचे की और बड़ी मरम्मत मालिक पर रखे।",
+      "askHi": "मरम्मत की शर्त में बड़ी मरम्मत का ज़िक्र नहीं है। क्या हम जोड़ सकते हैं कि ढाँचे की और बड़ी मरम्मत आपकी होगी?",
+      "sources": [
+        "mta"
+      ],
+      "fix": {
+        "mode": "append",
+        "text": "The {Owner} shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring."
+      }
+    },
+    {
+      "id": "house-guests-banned",
+      "subject": "house",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "has": "(?:\\bno\\b|\\bnot\\b|prohibit|never)[^.]*(?:guest|visitor|overnight|relative)|(?:guest|visitor|overnight)[^.]*(?:not (?:be )?(?:allowed|permitted)|prohibit|banned)",
+          "not": "permission|consent|approval|more than|longer than|inform|not (?:be )?unreasonabl|not need|no restriction"
+        }
+      ],
+      "short": "No guests allowed",
+      "shortHi": "मेहमान मना हैं",
+      "title": "Your guests are not allowed",
+      "reading": "Parents, a friend from out of town, a cousin with an exam: none of them may stay, and breaking this could cost you the home.",
+      "practice": "Many agreements allow short stays and ask you to tell the owner about long ones.",
+      "ask": "The agreement does not allow guests. Could we allow family and friends to visit and stay for short periods?",
+      "titleHi": "आपके मेहमान नहीं आ सकते",
+      "readingHi": "माता-पिता, बाहर से आया दोस्त या परीक्षा देने आया रिश्तेदार, कोई नहीं रुक सकता, और यह शर्त तोड़ने पर घर जा सकता है।",
+      "practiceHi": "कई समझौते थोड़े दिन रुकने देते हैं और लंबे समय के लिए बताने को कहते हैं।",
+      "askHi": "समझौते में मेहमान मना हैं। क्या हम परिवार और दोस्तों को आने और थोड़े दिन रुकने की अनुमति लिख सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant}'s family and guests may visit and stay for short periods."
+      }
+    },
+    {
+      "id": "house-guests-permission",
+      "subject": "house",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "has": "(?:guest|visitor|overnight|relative)[^.]*(?:permission|consent|approval)|(?:permission|consent|approval)[^.]*(?:guest|visitor|overnight|relative)"
+        }
+      ],
+      "short": "Ask before guests stay",
+      "shortHi": "मेहमान के लिए पूछें",
+      "title": "Guests need the owner's permission",
+      "reading": "Each time someone stays over, you have to ask first, and the answer can be no.",
+      "practice": "Telling the owner about long stays is reasonable. Asking permission for every night is worth changing.",
+      "ask": "I need permission for every overnight guest. Could we change it to informing you if someone stays longer than 14 nights?",
+      "titleHi": "मेहमानों के लिए मालिक की अनुमति चाहिए",
+      "readingHi": "जब भी कोई रात रुके, पहले पूछना होगा, और जवाब ना भी हो सकता है।",
+      "practiceHi": "लंबे समय के मेहमान के बारे में बताना ठीक है। हर रात की अनुमति लेना बदलने लायक़ है।",
+      "askHi": "हर रात रुकने वाले मेहमान के लिए मुझे अनुमति चाहिए। क्या इसे 14 रात से ज़्यादा रुकने पर बताने तक कर सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant}'s family and guests may visit and stay. The {Tenant} informs the {Owner} if a guest stays longer than 14 nights."
+      }
+    },
+    {
+      "id": "house-rules-change",
+      "subject": "house",
+      "verdict": "ajar",
+      "weight": 1,
+      "when": [
+        {
+          "has": "rules?[^.]*(?:from time to time|as (?:decided|fixed|made) by|may (?:change|add|amend))"
+        }
+      ],
+      "short": "Rules can change",
+      "shortHi": "नियम बदल सकते हैं",
+      "title": "New rules can be added later",
+      "reading": "You agree today to rules that have not been written yet.",
+      "practice": "Ask for the rules to be attached, and for changes to need your agreement.",
+      "ask": "The house rules can change later. Could we attach the rules now and change them only if we both agree?",
+      "titleHi": "बाद में नए नियम जुड़ सकते हैं",
+      "readingHi": "आप आज उन नियमों पर हाँ कर रहे हैं जो अभी लिखे ही नहीं गए।",
+      "practiceHi": "कहें कि नियम साथ में लगाए जाएँ और बदलाव आपकी सहमति से हों।",
+      "askHi": "घर के नियम बाद में बदल सकते हैं। क्या हम नियम अभी साथ लगा सकते हैं और दोनों की सहमति से ही बदलें?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "The house rules attached to this agreement apply, and they change only if both sides agree in writing."
+      }
+    },
+    {
+      "id": "house-lifestyle",
+      "subject": "house",
+      "verdict": "ajar",
+      "weight": 1,
+      "when": [
+        {
+          "has": "(?:\\bno\\b|\\bnot\\b|prohibit|only)[^.]*(?:bachelor|unmarried|opposite (?:sex|gender)|non.?veg|\\bmeat\\b|\\bpets?\\b)|(?:bachelor|unmarried|opposite (?:sex|gender)|non.?veg|\\bmeat\\b|\\bpets?\\b)[^.]*(?:not (?:be )?(?:allowed|permitted)|prohibit)"
+        }
+      ],
+      "short": "Rules on how you live",
+      "shortHi": "रहने के तरीक़े पर नियम",
+      "title": "There are rules about how you live",
+      "reading": "The agreement decides something personal for you: what you cook, who lives with you or which animals you keep. Make sure you can live with it every day.",
+      "practice": "If it does not suit you, say so before signing. It is much harder afterwards.",
+      "ask": "The agreement has rules about how I live at home. Could we take this line out?",
+      "titleHi": "आप कैसे रहें, इस पर नियम हैं",
+      "readingHi": "समझौता आपकी निजी बात तय करता है: क्या पकाएँ, किसके साथ रहें या कौन सा जानवर रखें। देख लें कि रोज़ यह निभ सकेगा या नहीं।",
+      "practiceHi": "ठीक न लगे तो दस्तख़त से पहले कहें। बाद में बहुत मुश्किल होता है।",
+      "askHi": "समझौते में मेरे रहने के तरीक़े पर नियम हैं। क्या यह पंक्ति हटा सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant} may live in the home as any resident of the building would, without causing a nuisance to neighbours."
+      }
+    },
+    {
+      "id": "entry-any-time",
+      "subject": "entry",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "has": "(?:enter|entry|inspect|visit|access)[^.]*(?:any ?time|all times|without (?:any |prior |giving )*(?:notice|permission|intimation|consent))|(?:any ?time|all times)[^.]*(?:enter|inspect|visit)",
+          "not": "emergency only|only in an emergency"
+        }
+      ],
+      "short": "Any time, no warning",
+      "shortHi": "कभी भी, बिना बताए",
+      "title": "The owner can walk in at any time",
+      "reading": "Your home can be entered without a message or a call, even when you are out.",
+      "practice": "The Model Tenancy Act asks for a notice at least 24 hours before, and no entry before sunrise or after sunset, except in an emergency. It applies only where a state has adopted it.",
+      "ask": "The flat can be entered at any time. Could we add 24 hours' notice by message, except in an emergency?",
+      "titleHi": "मालिक कभी भी घर में आ सकते हैं",
+      "readingHi": "बिना संदेश या फ़ोन के कोई आपके घर में आ सकता है, तब भी जब आप बाहर हों।",
+      "practiceHi": "मॉडल टेनेंसी एक्ट में कम से कम 24 घंटे पहले सूचना की बात है, और सूर्योदय से पहले या सूर्यास्त के बाद प्रवेश नहीं, आपात स्थिति को छोड़कर। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "घर में कभी भी आया जा सकता है। क्या हम 24 घंटे पहले संदेश की बात जोड़ सकते हैं, आपात स्थिति को छोड़कर?",
+      "sources": [
+        "mta",
+        "prs"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Owner} may enter the premises between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency."
+      }
+    },
+    {
+      "id": "entry-no-hours",
+      "subject": "entry",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "has": "enter|entry|inspect|visit|access"
+        },
+        {
+          "lacks": "\\b(?:\\d+|twenty.?four|forty.?eight|one|two)\\b[^.]{0,12}(?:hours?|days?)"
+        },
+        {
+          "lacks": "any ?time|all times|without (?:any |prior |giving )*(?:notice|permission|intimation|consent)"
+        }
+      ],
+      "short": "Notice, but how much?",
+      "shortHi": "सूचना, पर कितनी?",
+      "title": "How much warning is not written",
+      "reading": "The owner will tell you before coming. It could be a day before, or from the gate.",
+      "practice": "Twenty-four hours is the figure in the Model Tenancy Act, where a state has adopted it. It is a fair one to ask for anywhere.",
+      "ask": "Could we say how much notice you give before visiting? 24 hours by message would work for me.",
+      "titleHi": "कितना पहले बताएँगे, यह नहीं लिखा",
+      "readingHi": "मालिक आने से पहले बताएँगे। वह एक दिन पहले भी हो सकता है और गेट से भी।",
+      "practiceHi": "मॉडल टेनेंसी एक्ट में चौबीस घंटे लिखे हैं, जहाँ राज्य ने इसे अपनाया है। कहीं भी इतना माँगना ठीक है।",
+      "askHi": "क्या हम लिख सकते हैं कि आने से कितना पहले बताएँगे? मेरे लिए 24 घंटे पहले संदेश ठीक रहेगा।",
+      "sources": [
+        "mta"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Owner} may enter the premises between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency."
+      }
+    },
+    {
+      "id": "bills-cut-off",
+      "subject": "bills",
+      "verdict": "shut",
+      "weight": 4,
+      "when": [
+        {
+          "has": "(?:disconnect|cut off|cut|withhold|stop|suspend)[^.]*(?:electric|water|power|suppl|gas|utilit)",
+          "not": "shall not|will not|may not|must not|cannot"
+        }
+      ],
+      "short": "Supply can be cut",
+      "shortHi": "सप्लाई काटी जा सकती है",
+      "title": "Your power or water can be cut off",
+      "reading": "The owner can switch off the basics to settle an argument with you.",
+      "practice": "The Model Tenancy Act does not let a landlord withhold essential supplies such as water and electricity. It applies only where a state has adopted it.",
+      "ask": "The agreement lets the electricity or water be cut off. Could we take that out?",
+      "titleHi": "आपकी बिजली या पानी काटा जा सकता है",
+      "readingHi": "बहस होने पर मालिक बुनियादी सुविधाएँ बंद कर सकते हैं।",
+      "practiceHi": "मॉडल टेनेंसी एक्ट मकान मालिक को पानी और बिजली जैसी ज़रूरी आपूर्ति रोकने नहीं देता। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "समझौते में बिजली या पानी काटने की बात है। क्या इसे हटा सकते हैं?",
+      "sources": [
+        "mta"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Owner} shall not interrupt the electricity or water supply to the premises for any reason."
+      }
+    },
+    {
+      "id": "bills-open-ended",
+      "subject": "bills",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "has": "(?:maintenance|charge|bill)[^.]*(?:as (?:decided|demanded|fixed|applicable)|from time to time|at actuals plus)"
+        }
+      ],
+      "short": "Amount left open",
+      "shortHi": "रकम तय नहीं",
+      "title": "You agree to charges with no number",
+      "reading": "The extra charges are whatever the owner says they are that month.",
+      "practice": "Ask for the current amount in writing, and for increases to match the society's own bill.",
+      "ask": "The maintenance amount is left open. Could we write the current figure and tie any change to the society's bill?",
+      "titleHi": "आप बिना रकम वाले शुल्क पर हाँ कर रहे हैं",
+      "readingHi": "अतिरिक्त शुल्क उतना होगा जितना मालिक उस महीने बताएँगे।",
+      "practiceHi": "मौजूदा रकम लिखवाएँ और कहें कि बढ़ोतरी सोसायटी के बिल के बराबर हो।",
+      "askHi": "रखरखाव की रकम खुली छोड़ी गई है। क्या हम मौजूदा रकम लिख सकते हैं और बदलाव सोसायटी के बिल से जोड़ सकते हैं?",
+      "sources": [],
+      "fix": {
+        "mode": "replace",
+        "text": "Society maintenance charges are paid by the {Tenant} at the amount shown on the society's bill, with a copy shared."
+      }
+    },
+    {
+      "id": "handover-painting",
+      "subject": "handover",
+      "verdict": "shut",
+      "weight": 3,
+      "when": [
+        {
+          "fact": "paintingCost",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "short": "{paintingCost} for painting",
+      "shortHi": "पुताई के {paintingCost}",
+      "title": "You pay {paintingCost} for painting, however you leave it",
+      "reading": "Keep the walls spotless and the amount is still cut from your deposit.",
+      "practice": "A month's rent for painting is a common demand in some cities. The Model Tenancy Act lists whitewashing as the landlord's job unless the agreement says otherwise, only where a state has adopted it.",
+      "ask": "There is a fixed painting charge of {paintingCost}. Could we drop it, and charge only for damage beyond normal wear, with bills?",
+      "titleHi": "घर कैसा भी छोड़ें, पुताई के {paintingCost} देने हैं",
+      "readingHi": "दीवारें बिलकुल साफ़ रखें तब भी यह रकम आपकी जमा राशि से कटेगी।",
+      "practiceHi": "कुछ शहरों में पुताई के लिए एक महीने का किराया माँगना आम है। मॉडल टेनेंसी एक्ट पुताई को मकान मालिक का काम मानता है जब तक समझौते में कुछ और न लिखा हो, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+      "askHi": "पुताई का तय शुल्क {paintingCost} है। क्या इसे हटाकर सिर्फ़ सामान्य घिसावट से ज़्यादा नुकसान का ख़र्च, बिल के साथ, रख सकते हैं?",
+      "sources": [
+        "mta",
+        "paint"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "No fixed amount is deducted for painting. The {Tenant} is not charged for normal wear and tear."
+      }
+    },
+    {
+      "id": "handover-cleaning",
+      "subject": "handover",
+      "verdict": "ajar",
+      "weight": 1,
+      "when": [
+        {
+          "fact": "cleaning",
+          "op": "gt",
+          "value": 0
+        }
+      ],
+      "short": "{cleaning} for cleaning",
+      "shortHi": "सफ़ाई के {cleaning}",
+      "title": "A fixed cleaning charge of {cleaning}",
+      "reading": "You pay for cleaning even if you hand the flat back clean.",
+      "practice": "Offer to have it cleaned yourself and to share the bill.",
+      "ask": "There is a fixed cleaning charge of {cleaning}. Could I hand the flat back clean instead?",
+      "titleHi": "सफ़ाई का तय शुल्क {cleaning}",
+      "readingHi": "घर साफ़ करके लौटाएँ तब भी सफ़ाई का पैसा देना है।",
+      "practiceHi": "कहें कि सफ़ाई आप ख़ुद कराएँगे और बिल दिखा देंगे।",
+      "askHi": "सफ़ाई का तय शुल्क {cleaning} है। क्या मैं घर साफ़ करके लौटा सकता हूँ?",
+      "sources": [
+        "paint"
+      ],
+      "fix": {
+        "mode": "replace",
+        "text": "The {Tenant} hands back the premises in a clean condition, and no fixed amount is deducted for this."
+      }
+    },
+    {
+      "id": "handover-no-check",
+      "subject": "handover",
+      "verdict": "ajar",
+      "weight": 2,
+      "when": [
+        {
+          "lacks": "inspect|inventory|photo|video|\\blist\\b|checklist"
+        }
+      ],
+      "short": "No check together",
+      "shortHi": "साथ में जाँच नहीं",
+      "title": "Nobody checks the flat together",
+      "reading": "There is no joint inspection and no list of what was there on day one. At the end it is your word against theirs.",
+      "practice": "Take dated photos on the first day and send them to the owner. Ask for a joint check in the agreement.",
+      "ask": "Could we add a joint inspection with photos on the first and last day?",
+      "titleHi": "घर की जाँच साथ मिलकर नहीं होती",
+      "readingHi": "न साथ में जाँच है, न पहले दिन के सामान की सूची। आख़िर में आपकी बात बनाम उनकी बात रह जाएगी।",
+      "practiceHi": "पहले दिन तारीख़ वाली तस्वीरें लेकर मालिक को भेजें। समझौते में साथ मिलकर जाँच माँगें।",
+      "askHi": "क्या हम पहले और आख़िरी दिन तस्वीरों के साथ मिलकर जाँच जोड़ सकते हैं?",
+      "sources": [
+        "tpa108"
+      ],
+      "fix": {
+        "mode": "append",
+        "text": "Both sides inspect the premises together on the first and the last day and sign a list of fittings with photographs."
+      }
+    }
+  ],
+  "hall": {
+    "longTerm": {
+      "reading": "This agreement runs for {term}. The Registration Act lists leases for more than one year among the documents that must be registered, so ask who will register it and who pays.",
+      "readingHi": "यह समझौता {term} का है। पंजीकरण अधिनियम में एक साल से ज़्यादा के पट्टे उन काग़ज़ों में हैं जिनका पंजीकरण ज़रूरी है, इसलिए पूछें कि पंजीकरण कौन कराएगा और ख़र्च कौन देगा।",
+      "sources": [
+        "reg17"
+      ]
+    }
+  },
+  "costs": {
+    "firstRent": {
+      "en": "First month's rent",
+      "hi": "पहले महीने का किराया"
+    },
+    "deposit": {
+      "en": "Deposit",
+      "hi": "जमा राशि"
+    },
+    "maintenance": {
+      "en": "First month's maintenance",
+      "hi": "पहले महीने का रखरखाव"
+    },
+    "moveInFee": {
+      "en": "Move-in charge",
+      "hi": "घर में आने का शुल्क"
+    },
+    "agreementCost": {
+      "en": "Agreement and stamp costs",
+      "hi": "समझौते और स्टाम्प का ख़र्च"
+    },
+    "brokerage": {
+      "en": "Brokerage",
+      "hi": "दलाली"
+    },
+    "lockinRest": {
+      "en": "Rent for the rest of the lock-in",
+      "hi": "बचे लॉक-इन का किराया"
+    },
+    "lockinPenalty": {
+      "en": "Charge for leaving in the lock-in",
+      "hi": "लॉक-इन में जाने का शुल्क"
+    },
+    "lockinForfeit": {
+      "en": "Deposit you lose",
+      "hi": "जमा राशि जो जाएगी"
+    },
+    "noticeRent": {
+      "en": "Rent in place of notice",
+      "hi": "नोटिस के बदले किराया"
+    },
+    "painting": {
+      "en": "Painting",
+      "hi": "पुताई"
+    },
+    "cleaning": {
+      "en": "Cleaning",
+      "hi": "सफ़ाई"
+    }
+  },
+  "message": {
+    "open": "Hello, thank you for sending the agreement. I would like to take the place. Before I sign, could we look at these points?",
+    "close": "I am happy to talk it through on a call. Thank you.",
+    "none": "Hello, I have read the agreement and I am comfortable with it. When can we sign? Thank you.",
+    "openHi": "नमस्ते, समझौता भेजने के लिए धन्यवाद। मैं यह घर लेना चाहता/चाहती हूँ। दस्तख़त से पहले क्या हम ये बातें देख सकते हैं?",
+    "closeHi": "आप चाहें तो फ़ोन पर बात कर सकते हैं। धन्यवाद।",
+    "noneHi": "नमस्ते, मैंने समझौता पढ़ लिया है और मुझे ठीक लगा। हम कब दस्तख़त कर सकते हैं? धन्यवाद।"
+  }
+}

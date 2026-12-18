@@ -1,0 +1,77 @@
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --soft: #595959;
+  --rule: #d4d4d4;
+  --floor-open: #ffd83d;
+  --floor-ajar: #ff9dc0;
+  --floor-shut: #ff5333;
+  --floor-missing: #fff;
+  --pool: #ffec96;
+  --light-open: rgb(255 216 61 / 0.3);
+  --light-ajar: rgb(255 157 192 / 0.5);
+  --light-shut: rgb(255 83 51 / 0.45);
+  --wash: #fff3bd;
+  --sans: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* The agreement speaks in a serif. Room speaks in the sans. */
+  --lease: 'Literata Variable', Georgia, serif;
+  --wall: 14px;
+  --edge: clamp(18px, 4vw, 60px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 450 1.0625rem/1.45 var(--sans);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html.inside { overflow: hidden; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 750; line-height: 1.04; text-wrap: balance; }
+p { text-wrap: pretty; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; touch-action: manipulation; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+svg { display: block; }
+[lang='hi'] { line-height: 1.6; }
+::selection { background: #000; color: #fff; }
+:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.icon { flex: none; fill: none; stroke: currentColor; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.small { font-size: 0.9375rem; color: var(--soft); max-width: 58ch; }
+.lead { font-size: 1.1875rem; line-height: 1.42; max-width: 46ch; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 46px; padding: 5px 18px 3px; border: 2.5px solid #000;
+  font-weight: 650; text-decoration: none; line-height: 1.15; text-align: center;
+  transition: background-color 0.14s, color 0.14s;
+}
+.button svg { margin-top: -3px; }
+.button-black { background: #000; color: #fff; }
+.button-white { background: #fff; }
+.button-quiet { border-color: transparent; padding-inline: 12px; }
+.button-square { padding: 0; width: 46px; }
+.button-square svg { margin: 0; }
+.button-big { min-height: 56px; padding-inline: 22px; font-size: 1.125rem; }
+.button-wide { width: 100%; }
+.button:active { translate: 0 1px; }
+.button:disabled { background: #fff; color: #000; cursor: progress; }
+.button-black:disabled { background: var(--floor-open); }
+@media (hover: hover) {
+  .button-black:hover:not(:disabled) { background: var(--floor-open); color: #000; }
+  .button-white:hover:not(:disabled) { background: #000; color: #fff; }
+  .button-quiet:hover { border-color: #000; }
+  .link-button:hover { text-decoration-thickness: 3px; }
+}
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.link-button { min-height: 44px; display: inline-flex; align-items: center; text-align: left; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.check { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 9px 0; cursor: pointer; line-height: 1.3; }
+.check input { flex: none; appearance: none; width: 24px; height: 24px; margin: -1px 0 0; border: 2.5px solid #000; background: #fff; cursor: pointer; }
+.check input:checked { background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M3 9.3L7.2 13.5L15 5'/%3E%3C/svg%3E") center / 18px no-repeat; }
+textarea, input[type='text'] { width: 100%; border: 2.5px solid #000; background: #fff; padding: 14px 16px; border-radius: 0; }
+textarea { resize: vertical; line-height: 1.5; }
+::placeholder { color: var(--soft); opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

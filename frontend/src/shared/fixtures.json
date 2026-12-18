@@ -1,0 +1,239 @@
+[
+  {
+    "name": "rough sample",
+    "sample": "sample-rough.txt",
+    "truth": {
+      "numbers": {
+        "rent": 32000,
+        "deposit": 320000,
+        "depositMonths": 10,
+        "lockin": 11,
+        "noticeTenant": 3,
+        "noticeOwner": 0.5,
+        "increase": 8,
+        "paintingCost": 32000,
+        "cleaning": 6000,
+        "term": 11
+      },
+      "verdicts": {
+        "deposit": "shut",
+        "rent": "open",
+        "lockin": "shut",
+        "notice": "shut",
+        "repairs": "shut",
+        "house": "ajar",
+        "entry": "shut",
+        "bills": "missing",
+        "handover": "shut"
+      }
+    }
+  },
+  {
+    "name": "fair sample",
+    "sample": "sample-fair.txt",
+    "truth": {
+      "numbers": {
+        "rent": 24000,
+        "deposit": 48000,
+        "depositMonths": 2,
+        "refundDays": 15,
+        "lockin": 3,
+        "lockinPenalty": 1,
+        "noticeTenant": 1,
+        "noticeOwner": 1,
+        "increase": 5,
+        "maintenance": 2200,
+        "agreementCost": 1600
+      },
+      "verdicts": {
+        "deposit": "open",
+        "rent": "open",
+        "lockin": "open",
+        "notice": "open",
+        "repairs": "open",
+        "house": "open",
+        "entry": "open",
+        "bills": "open",
+        "handover": "open"
+      }
+    }
+  },
+  {
+    "name": "leave and licence wording, Mumbai style",
+    "text": "LEAVE AND LICENCE AGREEMENT\nBetween the Licensor and the Licensee for Flat 7.\n\n1) LICENCE PERIOD\nThe licence is granted for a period of 36 months commencing from 1 February 2027.\n\n2) LICENCE FEE AND DEPOSIT\nThe Licensee shall pay a monthly licence fee of ₹55,000 and an interest free refundable deposit of ₹2,00,000.\nThe Licensor shall refund the deposit on the date the Licensee hands over vacant possession.\nThe licence fee shall be enhanced by 5% every 12 months.\n\n3) LOCK-IN\nBoth parties agree to a lock-in period of 6 months. If either party terminates during the lock-in it shall pay the licence fee for the remaining months of the lock-in.\n\n4) TERMINATION\nAfter the lock-in either party may terminate by giving 2 months' notice in writing.\n\n5) MAINTENANCE\nThe Licensor shall pay the society maintenance charges and property tax. The Licensee shall pay electricity and piped gas bills as per the meter.\n\n6) INSPECTION\nThe Licensor may inspect the premises with prior intimation to the Licensee.",
+    "truth": {
+      "numbers": {
+        "rent": 55000,
+        "deposit": 200000,
+        "depositMonths": 3.6,
+        "lockin": 6,
+        "noticeTenant": 2,
+        "noticeOwner": 2,
+        "increase": 5,
+        "term": 36,
+        "lockinRest": 1
+      },
+      "verdicts": {
+        "deposit": "shut",
+        "notice": "open",
+        "lockin": "shut",
+        "entry": "ajar",
+        "bills": "open",
+        "handover": "missing",
+        "repairs": "missing",
+        "house": "missing"
+      }
+    }
+  },
+  {
+    "name": "no numbers on the clauses, paragraphs only",
+    "text": "This rental agreement is between the Landlord and the Tenant for a flat in Noida.\n\nThe tenancy is for a period of eleven months starting on 5 January 2027.\n\nThe Tenant will pay Rs 18000 per month as rent by the 10th of every month. If the rent is not paid by then, a fine of Rs 200 per day will be charged.\n\nA security deposit of two months rent has been paid and will be adjusted by the Landlord as he thinks fit.\n\nThe Landlord may terminate this agreement at any time without assigning any reason and the Tenant must vacate immediately. The Tenant shall give one month notice.\n\nNo pets and no non-vegetarian food allowed. Visitors are not allowed after 9 pm.\n\nElectricity will be paid by the Tenant as per sub meter. If there is any dispute the Landlord may disconnect the electricity and water supply.",
+    "truth": {
+      "numbers": {
+        "rent": 18000,
+        "deposit": 36000,
+        "depositMonths": 2,
+        "latePerDay": 200,
+        "term": 11,
+        "noticeTenant": 1
+      },
+      "verdicts": {
+        "deposit": "shut",
+        "rent": "shut",
+        "notice": "shut",
+        "house": "shut",
+        "bills": "shut",
+        "lockin": "missing",
+        "entry": "missing",
+        "handover": "missing"
+      }
+    }
+  },
+  {
+    "name": "amounts in lakh, two dot numbering, lock-in on the tenant only",
+    "text": "1.1 The Lessor lets the premises to the Lessee for a term of 2 years.\n1.2 The rent shall be Rs. 1.2 lakh per month, payable in advance.\n2.1 The Lessee has deposited Rs. 3 lakhs as security deposit, refundable within 30 days of vacating.\n2.2 The Lessee shall not vacate before six months.\n3.1 The Lessor may revise the rent at any time at its sole discretion.\n3.2 The Lessee shall give 60 days notice before leaving.\n4.1 The Lessee shall carry out day to day repairs.\n4.2 The premises shall be handed over in the same condition, normal wear and tear excepted.",
+    "truth": {
+      "numbers": {
+        "rent": 120000,
+        "deposit": 300000,
+        "depositMonths": 2.5,
+        "refundDays": 30,
+        "lockin": 6,
+        "noticeTenant": 2,
+        "term": 24
+      },
+      "verdicts": {
+        "deposit": "ajar",
+        "rent": "shut",
+        "lockin": "ajar",
+        "notice": "ajar",
+        "repairs": "ajar",
+        "handover": "ajar",
+        "entry": "missing",
+        "bills": "missing"
+      }
+    }
+  },
+  {
+    "name": "steep increase inside the rent sentence",
+    "text": "1. The monthly rent is Rs. 15,000 and shall be increased by 15% every 11 months.\n2. The deposit is Rs. 30,000, returned within 15 days of vacating.\n3. The Tenant shall give one month's notice and the Owner shall give one month's notice before ending the agreement.\n4. Rs. 5,000 shall be deducted for painting at the time of handing over the flat.",
+    "truth": {
+      "numbers": {
+        "rent": 15000,
+        "increase": 15,
+        "deposit": 30000,
+        "refundDays": 15,
+        "noticeTenant": 1,
+        "noticeOwner": 1,
+        "paintingCost": 5000,
+        "rentAfterIncrease": 17250
+      },
+      "verdicts": {
+        "rent": "shut",
+        "deposit": "open",
+        "notice": "open",
+        "handover": "shut"
+      }
+    }
+  },
+  {
+    "name": "brokerage, stamp duty and move-in charge",
+    "text": "1. Monthly rent of INR 42,500 is payable on the 1st of every month.\n2. Security deposit: Rs. 85,000/-. It will be returned within 7 days of handing over the keys.\n3. The society charges a one-time move-in fee of Rs. 5,000, paid by the Tenant.\n4. Brokerage of Rs. 21,250 is payable by the Tenant.\n5. Stamp duty and registration charges of Rs. 3,400 are shared as agreed and the Tenant pays this amount.",
+    "truth": {
+      "numbers": {
+        "rent": 42500,
+        "deposit": 85000,
+        "refundDays": 7,
+        "moveInFee": 5000,
+        "brokerage": 21250,
+        "agreementCost": 3400
+      },
+      "verdicts": {
+        "deposit": "open"
+      }
+    }
+  },
+  {
+    "name": "Word file with headings in their own paragraphs",
+    "text": "RENT AGREEMENT\n\nThis agreement is made in Chennai between the Owner and the Tenant.\n\nRent\n\nThe Tenant will pay a monthly rent of Rs. 22,000 before the 5th of every month.\n\nSecurity Deposit\n\nThe Tenant has paid Rs. 66,000 as security deposit. The deposit is non-refundable if the Tenant breaks any term.\n\nMaintenance\n\nMaintenance charges will be paid by the Tenant as decided by the Owner from time to time.\n\nGuests\n\nUnmarried couples and pets are not allowed in the flat.",
+    "truth": {
+      "numbers": {
+        "rent": 22000,
+        "deposit": 66000,
+        "depositMonths": 3
+      },
+      "verdicts": {
+        "deposit": "shut",
+        "rent": "open",
+        "bills": "ajar",
+        "house": "ajar",
+        "notice": "missing"
+      }
+    }
+  },
+  {
+    "name": "not a lease",
+    "text": "Dear Priya,\n\nThank you for the mangoes. They were lovely.\n\nSee you on Sunday.",
+    "truth": {
+      "numbers": {},
+      "verdicts": {},
+      "looksLikeLease": false
+    }
+  },
+  {
+    "name": "empty",
+    "text": "   \n ",
+    "truth": {
+      "numbers": {},
+      "verdicts": {},
+      "looksLikeLease": false
+    }
+  },
+  {
+    "name": "maintenance paid by the owner is not the tenant's cost",
+    "text": "LEAVE AND LICENSE AGREEMENT\n\n1. PERIOD: The Licensor grants to the Licensee leave and license of Flat No. 804 for a period of 22 months commencing from 10th January 2027.\n2. LICENSE FEE: The Licensee shall pay a monthly license fee of Rs. 45,000/- (Rupees Forty Five Thousand only) on or before the 7th day of each month. The license fee shall be increased by 10% after the first 11 months.\n3. DEPOSIT: The Licensee has paid an interest free refundable security deposit of Rs. 1,50,000/- which shall be refunded within 30 days of vacating.\n4. LOCK-IN: Neither party shall terminate this agreement during the first 6 months, being the lock-in period.\n5. TERMINATION: After the lock-in period either party may terminate this agreement by giving one month's prior written notice to the other.\n6. MAINTENANCE: Society maintenance charges of Rs. 4,500 per month shall be borne by the Licensor. Electricity and gas bills shall be paid by the Licensee as per actual.",
+    "truth": {
+      "numbers": {
+        "rent": 45000,
+        "deposit": 150000,
+        "depositMonths": 3.3,
+        "refundDays": 30,
+        "lockin": 6,
+        "noticeTenant": 1,
+        "noticeOwner": 1,
+        "increase": 10,
+        "term": 22
+      },
+      "verdicts": {
+        "lockin": "open",
+        "notice": "open",
+        "bills": "open",
+        "repairs": "missing",
+        "handover": "missing"
+      },
+      "absent": [
+        "maintenance"
+      ]
+    }
+  }
+]

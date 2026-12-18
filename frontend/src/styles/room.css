@@ -1,0 +1,71 @@
+.scene { position: fixed; inset: 0; z-index: 10; overflow: hidden; }
+.scene-paper { position: absolute; inset: 0; background: #fff; }
+.scene-plan { position: absolute; inset: 0; }
+.room { position: absolute; inset: 0; transform-origin: center; }
+.scene[data-settled='false'] .room { will-change: transform; }
+.scene[data-settled='false'] :is(.room-ground, .room-scroll, .room-furniture, .room-walls) { will-change: opacity; }
+.room-ground, .room-floor { position: absolute; inset: 0; }
+.room-floor-spread { animation: spread 0.85s cubic-bezier(0.3, 0.6, 0.2, 1) both; }
+@keyframes spread { from { clip-path: circle(0 at 82% 42%); } to { clip-path: circle(120% at 82% 42%); } }
+.room-furniture { position: absolute; right: -3vw; bottom: -5vh; width: min(52vw, 760px); height: auto; }
+.room-furniture .plan-furniture { fill: none; stroke-width: 0.028; }
+.room-walls { position: absolute; inset: 0; border: var(--wall) solid #000; pointer-events: none; }
+.room-walls-dashed { border: 3px dashed #000; inset: 8px; }
+.room-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--wall) + 16px) clamp(22px, 4.2vw, 64px) 64px; }
+.room-bar { display: flex; justify-content: space-between; gap: 10px; }
+.room-bar-right { display: flex; gap: 4px; }
+.room-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin: clamp(18px, 3.4vh, 38px) 0 clamp(16px, 2.6vh, 30px); }
+.room-head h2 { font-size: clamp(3.25rem, 7.4vw, 7rem); font-weight: 800; font-stretch: 92%; line-height: 0.9; letter-spacing: -0.03em; outline: none; }
+.room-head h2[lang='hi'] { line-height: 1.15; letter-spacing: 0; font-size: clamp(2.75rem, 6vw, 5.5rem); }
+.room-state { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 1.1875rem; }
+.room-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(330px, 1fr); gap: clamp(28px, 4.4vw, 76px); align-items: start; }
+
+.clause { font-family: var(--lease); font-weight: 480; text-wrap: pretty; overflow-wrap: break-word; }
+.clause-xl { font-size: clamp(1.625rem, 2.9vw, 2.75rem); line-height: 1.34; }
+.clause-l { font-size: clamp(1.4375rem, 2.25vw, 2.125rem); line-height: 1.42; }
+.clause-m { font-size: clamp(1.25rem, 1.7vw, 1.625rem); line-height: 1.5; }
+.clause-s { font-size: 1.1875rem; line-height: 1.55; }
+.clause-number { font-family: var(--sans); font-weight: 750; }
+.clause mark { --band: rgb(255 255 255 / 0.5); background: linear-gradient(var(--band), var(--band)) 0 58% / 100% 1.2em no-repeat; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 0.2em; margin: 0 -0.12em; cursor: pointer; }
+.clause mark.on { --band: #fff; }
+.clause ins { text-decoration: underline 1.5px; text-underline-offset: 0.24em; }
+.clause-ghost { font-size: clamp(1.375rem, 2.1vw, 2rem); line-height: 1.46; text-decoration: underline dashed 1.5px; text-underline-offset: 0.3em; }
+.room-empty { font-size: 1.5rem; font-weight: 700; margin-bottom: 18px; }
+.room-hint { font-weight: 550; margin: 14px 0 6px; }
+.room-clause .link-button { margin-top: 12px; }
+.room-also { margin-top: 26px; border-top: 2.5px solid #000; }
+.room-edit { display: grid; gap: 12px; }
+.room-edit label { font-weight: 650; }
+.room-edit textarea { font-family: var(--lease); font-size: 1.25rem; line-height: 1.5; }
+
+.sheet { background: #fff; border: 2.5px solid #000; padding: clamp(18px, 1.9vw, 28px); display: grid; gap: 14px; }
+.sheet-question { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.sheet-read { font-size: 1.1875rem; line-height: 1.42; }
+.sheet-read[lang='hi'] { line-height: 1.65; }
+.sheet-note { color: var(--soft); font-size: 0.9375rem; }
+.sheet-done { display: flex; align-items: center; gap: 8px; font-weight: 700; background: var(--floor-open); width: fit-content; padding: 6px 12px 4px; }
+.findings { display: grid; }
+.findings > li { border-bottom: 2px solid #000; }
+.findings h3 button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 0 6px; text-align: left; font-size: 1.125rem; font-weight: 650; line-height: 1.2; }
+.findings > li.on h3 button { font-size: 1.5rem; font-weight: 750; line-height: 1.12; padding-top: 4px; }
+.findings h3 button svg { align-self: flex-start; }
+.finding-body { display: grid; gap: 12px; padding: 4px 0 16px; }
+.practice { font-size: 0.9688rem; line-height: 1.45; color: #333; display: grid; gap: 6px; }
+.practice [lang='hi'] { line-height: 1.65; }
+.practice-from { font-size: 0.9063rem; }
+.fairer { background: var(--wash); padding: 12px 14px; display: grid; gap: 4px; }
+.fairer h4 { margin: 0; font-size: 0.9688rem; font-weight: 700; }
+.fairer p { font-family: var(--lease); font-size: 1.0313rem; line-height: 1.48; }
+
+@media (max-width: 899px) {
+  .room-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .room-scroll { padding: calc(var(--wall) + 10px) calc(var(--wall) + 12px) 40px; }
+  .room-furniture { width: 92vw; }
+}
+@media (max-width: 719px) {
+  .room-bar .button { min-height: 44px; padding-inline: 10px; }
+  .room-bar .button-square { padding: 0; width: 44px; }
+  .room-bar { gap: 4px; }
+  .room-bar-right { gap: 0; }
+  .findings > li.on h3 button { font-size: 1.3125rem; }
+}

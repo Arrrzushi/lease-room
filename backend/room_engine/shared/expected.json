@@ -1,0 +1,4623 @@
+[
+ {
+  "name": "rough sample",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "SAMPLE RESIDENTIAL AGREEMENT This agreement is made on 2 January 2027 in Bengaluru between Sample Owner (the \"Owner\") and Sample Tenant (the \"Tenant\") for Flat 302, Sample Residency, Indiranagar, Bengaluru, a one bedroom flat with a balcony.",
+    "kind": "preamble"
+   },
+   {
+    "id": "c2",
+    "number": "1",
+    "heading": "Term",
+    "text": "The flat is let to the Tenant for a period of 11 (eleven) months starting on 2 January 2027.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "2",
+    "heading": "Rent",
+    "text": "The Tenant shall pay a monthly rent of Rs. 32,000/- (Rupees thirty-two thousand only) on or before the 5th of each month. If the agreement is renewed, the rent shall be increased by 8%.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "3",
+    "heading": "Security deposit",
+    "text": "The Tenant has paid an interest-free security deposit of Rs. 3,20,000/- (Rupees three lakh twenty thousand only), equal to ten months' rent. The Owner may deduct any amount from the deposit at the Owner's sole discretion. The balance shall be returned after the Tenant has vacated and the Owner has found a new tenant.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "4",
+    "heading": "Lock-in",
+    "text": "There shall be a lock-in period of 11 (eleven) months during which the Tenant shall not vacate the flat. If the Tenant leaves during the lock-in, the Tenant shall pay the rent for the unexpired part of the lock-in and the security deposit shall stand forfeited.",
+    "kind": "clause"
+   },
+   {
+    "id": "c6",
+    "number": "5",
+    "heading": "Notice",
+    "text": "The Tenant shall give three months' written notice before vacating the flat. The Owner may terminate this agreement by giving 15 days' notice.",
+    "kind": "clause"
+   },
+   {
+    "id": "c7",
+    "number": "6",
+    "heading": "Repairs",
+    "text": "The Tenant shall bear the cost of all repairs to the flat of whatever nature, including seepage, plumbing and electrical wiring, and shall make no claim on the Owner.",
+    "kind": "clause"
+   },
+   {
+    "id": "c8",
+    "number": "7",
+    "heading": "Visitors",
+    "text": "No guest shall stay overnight in the flat without the prior written permission of the Owner. The Tenant shall not cause a nuisance to the neighbours.",
+    "kind": "clause"
+   },
+   {
+    "id": "c9",
+    "number": "8",
+    "heading": "Entry",
+    "text": "The Owner or the Owner's agent may enter and inspect the flat at any time, with or without the Tenant being present, and shall keep a duplicate key.",
+    "kind": "clause"
+   },
+   {
+    "id": "c10",
+    "number": "9",
+    "heading": "Painting and handover",
+    "text": "On vacating, one month's rent shall be deducted for painting and Rs. 6,000/- shall be deducted for deep cleaning, regardless of the condition of the flat.",
+    "kind": "clause"
+   },
+   {
+    "id": "c11",
+    "number": "10",
+    "heading": "Use",
+    "text": "The flat shall be used only as a home for the Tenant and shall not be sublet.",
+    "kind": "clause"
+   },
+   {
+    "id": "c12",
+    "number": "",
+    "heading": "",
+    "text": "IN WITNESS WHEREOF both sides have signed this agreement. Sample Owner Sample Tenant",
+    "kind": "signature"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 32000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 320000,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "depositStated": {
+     "value": 10,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "term": {
+     "value": 11,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "lockin": {
+     "value": 11,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "lockinForfeit": {
+     "value": 1,
+     "clause": "c5",
+     "sentence": 1
+    },
+    "lockinRest": {
+     "value": 1,
+     "clause": "c5",
+     "sentence": 1
+    },
+    "noticeTenant": {
+     "value": 3,
+     "clause": "c6",
+     "sentence": 0
+    },
+    "noticeOwner": {
+     "value": 0.5,
+     "clause": "c6",
+     "sentence": 1
+    },
+    "increase": {
+     "value": 8,
+     "clause": "c3",
+     "sentence": 1
+    },
+    "paintingMonths": {
+     "value": 1,
+     "clause": "c10",
+     "sentence": 0
+    },
+    "cleaning": {
+     "value": 6000,
+     "clause": "c10",
+     "sentence": 0
+    }
+   },
+   "numbers": {
+    "rent": 32000,
+    "deposit": 320000,
+    "depositStated": 10,
+    "term": 11,
+    "lockin": 11,
+    "lockinForfeit": 1,
+    "lockinRest": 1,
+    "noticeTenant": 3,
+    "noticeOwner": 0.5,
+    "increase": 8,
+    "paintingMonths": 1,
+    "cleaning": 6000,
+    "depositMonths": 10,
+    "paintingCost": 32000,
+    "twoMonthsRent": 64000,
+    "paintingShare": 1,
+    "rentAfterIncrease": 34560,
+    "increaseYear": 30720
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "shut",
+     "weight": 31,
+     "short": "10 months of rent",
+     "shortHi": "10 महीने का किराया",
+     "reading": "You pay a deposit of ₹3,20,000, as much as 10 months of rent. Deductions should come with bills.",
+     "readingHi": "आप ₹3,20,000 की जमा राशि देते हैं, यानी 10 महीने का किराया. कटौती का बिल माँगें।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "deposit-very-high",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "10 months of rent",
+       "shortHi": "10 महीने का किराया",
+       "title": "The deposit is 10 months of rent",
+       "titleHi": "जमा राशि 10 महीने के किराये जितनी है",
+       "reading": "You hand over ₹3,20,000 before you move in, and it stays with the owner until you leave. The larger it is, the more you depend on their goodwill at the end.",
+       "readingHi": "घर में आने से पहले आप ₹3,20,000 देते हैं और यह आपके जाने तक मालिक के पास रहता है। रकम जितनी बड़ी, आख़िर में आप उतने ही उनकी मर्ज़ी पर निर्भर।",
+       "practice": "Deposits vary a lot by city. The Model Tenancy Act limits a home deposit to two months' rent, but only where a state has adopted it. Asking for less is normal.",
+       "practiceHi": "जमा राशि हर शहर में अलग होती है। मॉडल टेनेंसी एक्ट घर के लिए दो महीने की सीमा रखता है, पर सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है। कम करने को कहना आम बात है।",
+       "ask": "The deposit is ₹3,20,000, which is 10 months of rent. Could we bring it down to two months, ₹64,000?",
+       "askHi": "जमा राशि ₹3,20,000 है, यानी 10 महीने का किराया। क्या इसे दो महीने, ₹64,000, किया जा सकता है?",
+       "sources": [
+        "mta",
+        "pib"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant pays a refundable security deposit of two months' rent, ₹64,000."
+       }
+      },
+      {
+       "id": "deposit-discretion",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 1
+        }
+       ],
+       "short": "Deductions without bills",
+       "shortHi": "बिना बिल कटौती",
+       "title": "The owner decides the deductions alone",
+       "titleHi": "कटौती सिर्फ़ मालिक तय करते हैं",
+       "reading": "The owner can cut any amount from your deposit without showing you a bill. You would have nothing to argue with.",
+       "readingHi": "मालिक बिना बिल दिखाए आपकी जमा राशि से कोई भी रकम काट सकते हैं। आपके पास कहने को कुछ नहीं रहेगा।",
+       "practice": "Ask for two limits: only unpaid dues and real damage, and always with bills.",
+       "practiceHi": "दो सीमाएँ माँगें: सिर्फ़ बकाया और असली नुकसान, और हमेशा बिल के साथ।",
+       "ask": "The deposit clause lets deductions be made without bills. Could we limit them to unpaid dues and damage beyond normal wear, with bills?",
+       "askHi": "जमा राशि की शर्त में बिना बिल कटौती हो सकती है। क्या इसे बकाया और सामान्य घिसावट से ज़्यादा नुकसान तक, बिल के साथ, सीमित कर सकते हैं?",
+       "sources": [
+        "paint"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Only unpaid dues and the cost of damage beyond normal wear and tear may be deducted from the deposit, with bills."
+       }
+      },
+      {
+       "id": "deposit-waits",
+       "verdict": "shut",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 2
+        }
+       ],
+       "short": "Refund waits for a new tenant",
+       "shortHi": "नया किरायेदार मिलने पर वापसी",
+       "title": "Your refund waits for the next tenant",
+       "titleHi": "जमा राशि की वापसी अगले किरायेदार पर टिकी है",
+       "reading": "You get the deposit back only once the flat is let again. You have no say in how long that takes.",
+       "readingHi": "घर दोबारा किराये पर चढ़ने के बाद ही जमा राशि मिलेगी। इसमें कितना समय लगे, यह आपके हाथ में नहीं है।",
+       "practice": "A window of 15 to 30 days after you move out is commonly written in.",
+       "practiceHi": "आम तौर पर घर छोड़ने के 15 से 30 दिन के भीतर की बात लिखी जाती है।",
+       "ask": "The deposit comes back only after a new tenant is found. Could we change that to within 15 days of my moving out?",
+       "askHi": "नया किरायेदार मिलने पर ही जमा राशि लौटेगी। क्या इसे मेरे घर छोड़ने के 15 दिन के भीतर कर सकते हैं?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Owner shall refund the deposit within 15 days of the Tenant moving out."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "open",
+     "weight": 13,
+     "short": "₹32,000 a month",
+     "shortHi": "₹32,000 हर महीने",
+     "reading": "You pay ₹32,000 a month in rent. It goes up by 8% when the agreement is renewed.",
+     "readingHi": "आप हर महीने ₹32,000 किराया देते हैं। नवीनीकरण पर यह 8% बढ़ता है।",
+     "main": "c3",
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "shut",
+     "weight": 23.25,
+     "short": "11 months, no early exit",
+     "shortHi": "11 महीने, पहले नहीं जा सकते",
+     "reading": "You agree to stay at least 11 months. After that you only need to give notice.",
+     "readingHi": "आप कम से कम 11 महीने रहने को राज़ी होते हैं। उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+     "main": "c5",
+     "findings": [
+      {
+       "id": "lockin-long",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c5",
+         "sentence": 0
+        }
+       ],
+       "short": "11 months, no early exit",
+       "shortHi": "11 महीने, पहले नहीं जा सकते",
+       "title": "You are locked in for 11 months",
+       "titleHi": "आप 11 महीने तक बँधे हैं",
+       "reading": "A new job, a sick parent, a bad neighbour: none of it lets you leave early for free. In this agreement the lock-in is 11 months out of a term of 11 months.",
+       "readingHi": "नई नौकरी, घर में बीमारी या ख़राब पड़ोस, कुछ भी हो, बिना ख़र्च आप पहले नहीं जा सकते। यहाँ लॉक-इन 11 महीने का है, जबकि समझौता 11 महीने का है।",
+       "practice": "Shorter lock-ins that bind both sides are easier to live with. Six months or less is often seen for homes, so ask for three.",
+       "practiceHi": "दोनों पक्षों पर लागू छोटा लॉक-इन आसान रहता है। घरों में छह महीने या उससे कम अक्सर दिखता है, इसलिए तीन महीने माँगें।",
+       "ask": "The lock-in is 11 months. Could we make it three months, for both of us?",
+       "askHi": "लॉक-इन 11 महीने का है। क्या इसे हम दोनों के लिए तीन महीने कर सकते हैं?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Both the Owner and the Tenant agree to a lock-in of three months from the start date."
+       }
+      },
+      {
+       "id": "lockin-forfeit",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c5",
+         "sentence": 1
+        }
+       ],
+       "short": "Leaving early is costly",
+       "shortHi": "पहले जाना महँगा",
+       "title": "Leaving early costs you heavily",
+       "titleHi": "जल्दी जाना बहुत महँगा है",
+       "reading": "If you leave before the lock-in ends you pay for months you will not live here, or lose your deposit, or both. Use the month slider on the plan page to see the figure.",
+       "readingHi": "लॉक-इन से पहले गए तो उन महीनों का पैसा देना होगा जिनमें आप यहाँ रहेंगे ही नहीं, या जमा राशि जाएगी, या दोनों। रकम देखने के लिए महीनों वाला स्लाइडर चलाएँ।",
+       "practice": "A fixed charge of one month's rent is easier to accept than open-ended payments.",
+       "practiceHi": "एक महीने के किराये का तय शुल्क, खुले ख़र्च से बेहतर है।",
+       "ask": "If I have to leave during the lock-in, could the charge be one month's rent instead of the full amount?",
+       "askHi": "अगर लॉक-इन में जाना पड़े तो क्या पूरी रकम की जगह एक महीने का किराया लिया जा सकता है?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "If either side ends the agreement during the lock-in, that side pays one month's rent to the other."
+       }
+      }
+     ]
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c6"
+     ],
+     "verdict": "shut",
+     "weight": 19.6,
+     "short": "You 3 months, owner 15 days",
+     "shortHi": "आप 3 महीने, मालिक 15 दिन",
+     "reading": "To leave, you give 3 months of notice. The owner gives you 15 days.",
+     "readingHi": "घर छोड़ने के लिए आप 3 महीने का नोटिस देते हैं। मालिक आपको 15 दिन का नोटिस देते हैं।",
+     "main": "c6",
+     "findings": [
+      {
+       "id": "notice-uneven",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c6",
+         "sentence": 0
+        },
+        {
+         "clause": "c6",
+         "sentence": 1
+        }
+       ],
+       "short": "You 3 months, owner 15 days",
+       "shortHi": "आप 3 महीने, मालिक 15 दिन",
+       "title": "You give 3 months. The owner gives 15 days.",
+       "titleHi": "आप 3 महीने पहले बताएँ, मालिक 15 दिन पहले",
+       "reading": "If you want to leave, you must say so 3 months ahead or pay for that time. If the owner wants you out, you have 15 days to find a new home.",
+       "readingHi": "आपको जाना हो तो 3 महीने पहले बताना होगा या उतने समय का पैसा देना होगा। मालिक निकालना चाहें तो नया घर ढूँढने को आपके पास 15 दिन होंगे।",
+       "practice": "The same notice on both sides is the simplest thing to ask for. One to three months is commonly written in.",
+       "practiceHi": "दोनों तरफ़ बराबर नोटिस माँगना सबसे सीधी बात है। एक से तीन महीने आम तौर पर लिखे जाते हैं।",
+       "ask": "I give 3 months of notice and you give 15 days. Could we make it one month for both of us?",
+       "askHi": "मुझे 3 महीने का नोटिस देना है और आपको 15 दिन का। क्या इसे हम दोनों के लिए एक महीना कर सकते हैं?",
+       "sources": [
+        "ipleaders",
+        "tpa106"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+       }
+      },
+      {
+       "id": "notice-long",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c6",
+         "sentence": 0
+        }
+       ],
+       "short": "3 months is long",
+       "shortHi": "3 महीने लंबा है",
+       "title": "3 months of notice is long",
+       "titleHi": "3 महीने का नोटिस लंबा है",
+       "reading": "You have to know you are leaving 3 months before you go. Most job changes come with less warning than that.",
+       "readingHi": "आपको जाने से 3 महीने पहले पता होना चाहिए कि आप जा रहे हैं। नौकरी बदलने में भी इतना समय कम ही मिलता है।",
+       "practice": "One to three months is commonly written in. One is easier to keep.",
+       "practiceHi": "एक से तीन महीने आम तौर पर लिखे जाते हैं। एक महीना निभाना आसान है।",
+       "ask": "The notice period is 3 months. Could we make it one month?",
+       "askHi": "नोटिस 3 महीने का है। क्या इसे एक महीना कर सकते हैं?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+       }
+      }
+     ]
+    },
+    {
+     "id": "repairs",
+     "clauses": [
+      "c7"
+     ],
+     "verdict": "shut",
+     "weight": 15,
+     "short": "Every repair is yours",
+     "shortHi": "हर मरम्मत आपकी",
+     "reading": "The owner pays for structural and major repairs. You look after the small everyday ones.",
+     "readingHi": "ढाँचे की और बड़ी मरम्मत मालिक कराते हैं। रोज़ की छोटी मरम्मत आप देखते हैं।",
+     "main": "c7",
+     "findings": [
+      {
+       "id": "repairs-all-yours",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c7",
+         "sentence": 0
+        }
+       ],
+       "short": "Every repair is yours",
+       "shortHi": "हर मरम्मत आपकी",
+       "title": "Every repair is on you",
+       "titleHi": "हर मरम्मत आपके ज़िम्मे है",
+       "reading": "A leaking roof, old wiring, seepage in a wall you did not build: under this clause you pay to fix it, and the owner keeps the result.",
+       "readingHi": "छत टपके, पुरानी वायरिंग जले या दीवार में सीलन आए, इस शर्त में ठीक आप कराएँगे और फ़ायदा मालिक का रहेगा।",
+       "practice": "The Model Tenancy Act puts structure, pipes, wiring and whitewashing with the landlord unless the agreement says otherwise. It applies only where a state has adopted it.",
+       "practiceHi": "मॉडल टेनेंसी एक्ट में ढाँचा, पाइप, वायरिंग और पुताई मालिक की ओर हैं, जब तक समझौते में कुछ और न लिखा हो। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "All repairs are on me in this draft. Could you take structural and major repairs, and I take the small ones?",
+       "askHi": "इस मसौदे में सारी मरम्मत मेरे ज़िम्मे है। क्या ढाँचे की और बड़ी मरम्मत आप और छोटी मैं करा सकता हूँ?",
+       "sources": [
+        "mta",
+        "prs"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Owner shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring, at the Owner's cost. The Tenant takes care of minor day-to-day repairs."
+       }
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "clauses": [
+      "c8",
+      "c11"
+     ],
+     "verdict": "ajar",
+     "weight": 10,
+     "short": "Ask before guests stay",
+     "shortHi": "मेहमान के लिए पूछें",
+     "reading": "You can have guests, and live normally in your home. The building's own rules still apply.",
+     "readingHi": "आपके मेहमान आ सकते हैं और आप अपने घर में सामान्य ढंग से रह सकते हैं। सोसायटी के नियम फिर भी लागू हैं।",
+     "main": "c8",
+     "findings": [
+      {
+       "id": "house-guests-permission",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c8",
+         "sentence": 0
+        }
+       ],
+       "short": "Ask before guests stay",
+       "shortHi": "मेहमान के लिए पूछें",
+       "title": "Guests need the owner's permission",
+       "titleHi": "मेहमानों के लिए मालिक की अनुमति चाहिए",
+       "reading": "Each time someone stays over, you have to ask first, and the answer can be no.",
+       "readingHi": "जब भी कोई रात रुके, पहले पूछना होगा, और जवाब ना भी हो सकता है।",
+       "practice": "Telling the owner about long stays is reasonable. Asking permission for every night is worth changing.",
+       "practiceHi": "लंबे समय के मेहमान के बारे में बताना ठीक है। हर रात की अनुमति लेना बदलने लायक़ है।",
+       "ask": "I need permission for every overnight guest. Could we change it to informing you if someone stays longer than 14 nights?",
+       "askHi": "हर रात रुकने वाले मेहमान के लिए मुझे अनुमति चाहिए। क्या इसे 14 रात से ज़्यादा रुकने पर बताने तक कर सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant's family and guests may visit and stay. The Tenant informs the Owner if a guest stays longer than 14 nights."
+       }
+      }
+     ]
+    },
+    {
+     "id": "entry",
+     "clauses": [
+      "c9"
+     ],
+     "verdict": "shut",
+     "weight": 12,
+     "short": "Any time, no warning",
+     "shortHi": "कभी भी, बिना बताए",
+     "reading": "The owner tells you first, then comes at a reasonable hour. Emergencies are the exception.",
+     "readingHi": "मालिक पहले बताते हैं, फिर ठीक समय पर आते हैं। आपात स्थिति इसका अपवाद है।",
+     "main": "c9",
+     "findings": [
+      {
+       "id": "entry-any-time",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c9",
+         "sentence": 0
+        }
+       ],
+       "short": "Any time, no warning",
+       "shortHi": "कभी भी, बिना बताए",
+       "title": "The owner can walk in at any time",
+       "titleHi": "मालिक कभी भी घर में आ सकते हैं",
+       "reading": "Your home can be entered without a message or a call, even when you are out.",
+       "readingHi": "बिना संदेश या फ़ोन के कोई आपके घर में आ सकता है, तब भी जब आप बाहर हों।",
+       "practice": "The Model Tenancy Act asks for a notice at least 24 hours before, and no entry before sunrise or after sunset, except in an emergency. It applies only where a state has adopted it.",
+       "practiceHi": "मॉडल टेनेंसी एक्ट में कम से कम 24 घंटे पहले सूचना की बात है, और सूर्योदय से पहले या सूर्यास्त के बाद प्रवेश नहीं, आपात स्थिति को छोड़कर। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "The flat can be entered at any time. Could we add 24 hours' notice by message, except in an emergency?",
+       "askHi": "घर में कभी भी आया जा सकता है। क्या हम 24 घंटे पहले संदेश की बात जोड़ सकते हैं, आपात स्थिति को छोड़कर?",
+       "sources": [
+        "mta",
+        "prs"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Owner may enter the premises between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+     "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [
+      "c10"
+     ],
+     "verdict": "shut",
+     "weight": 18,
+     "short": "₹32,000 for painting",
+     "shortHi": "पुताई के ₹32,000",
+     "reading": "You check the flat together at the start and at the end. Normal wear and tear is not your bill.",
+     "readingHi": "शुरू और आख़िर में आप दोनों साथ मिलकर घर देखते हैं। सामान्य घिसावट का ख़र्च आपका नहीं है।",
+     "main": "c10",
+     "findings": [
+      {
+       "id": "handover-painting",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c10",
+         "sentence": 0
+        }
+       ],
+       "short": "₹32,000 for painting",
+       "shortHi": "पुताई के ₹32,000",
+       "title": "You pay ₹32,000 for painting, however you leave it",
+       "titleHi": "घर कैसा भी छोड़ें, पुताई के ₹32,000 देने हैं",
+       "reading": "Keep the walls spotless and the amount is still cut from your deposit.",
+       "readingHi": "दीवारें बिलकुल साफ़ रखें तब भी यह रकम आपकी जमा राशि से कटेगी।",
+       "practice": "A month's rent for painting is a common demand in some cities. The Model Tenancy Act lists whitewashing as the landlord's job unless the agreement says otherwise, only where a state has adopted it.",
+       "practiceHi": "कुछ शहरों में पुताई के लिए एक महीने का किराया माँगना आम है। मॉडल टेनेंसी एक्ट पुताई को मकान मालिक का काम मानता है जब तक समझौते में कुछ और न लिखा हो, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "There is a fixed painting charge of ₹32,000. Could we drop it, and charge only for damage beyond normal wear, with bills?",
+       "askHi": "पुताई का तय शुल्क ₹32,000 है। क्या इसे हटाकर सिर्फ़ सामान्य घिसावट से ज़्यादा नुकसान का ख़र्च, बिल के साथ, रख सकते हैं?",
+       "sources": [
+        "mta",
+        "paint"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "No fixed amount is deducted for painting. The Tenant is not charged for normal wear and tear."
+       }
+      },
+      {
+       "id": "handover-no-check",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c10",
+         "sentence": 0
+        }
+       ],
+       "short": "No check together",
+       "shortHi": "साथ में जाँच नहीं",
+       "title": "Nobody checks the flat together",
+       "titleHi": "घर की जाँच साथ मिलकर नहीं होती",
+       "reading": "There is no joint inspection and no list of what was there on day one. At the end it is your word against theirs.",
+       "readingHi": "न साथ में जाँच है, न पहले दिन के सामान की सूची। आख़िर में आपकी बात बनाम उनकी बात रह जाएगी।",
+       "practice": "Take dated photos on the first day and send them to the owner. Ask for a joint check in the agreement.",
+       "practiceHi": "पहले दिन तारीख़ वाली तस्वीरें लेकर मालिक को भेजें। समझौते में साथ मिलकर जाँच माँगें।",
+       "ask": "Could we add a joint inspection with photos on the first and last day?",
+       "askHi": "क्या हम पहले और आख़िरी दिन तस्वीरों के साथ मिलकर जाँच जोड़ सकते हैं?",
+       "sources": [
+        "tpa108"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "Both sides inspect the premises together on the first and the last day and sign a list of fittings with photographs."
+       }
+      },
+      {
+       "id": "handover-cleaning",
+       "verdict": "ajar",
+       "weight": 1,
+       "evidence": [
+        {
+         "clause": "c10",
+         "sentence": 0
+        }
+       ],
+       "short": "₹6,000 for cleaning",
+       "shortHi": "सफ़ाई के ₹6,000",
+       "title": "A fixed cleaning charge of ₹6,000",
+       "titleHi": "सफ़ाई का तय शुल्क ₹6,000",
+       "reading": "You pay for cleaning even if you hand the flat back clean.",
+       "readingHi": "घर साफ़ करके लौटाएँ तब भी सफ़ाई का पैसा देना है।",
+       "practice": "Offer to have it cleaned yourself and to share the bill.",
+       "practiceHi": "कहें कि सफ़ाई आप ख़ुद कराएँगे और बिल दिखा देंगे।",
+       "ask": "There is a fixed cleaning charge of ₹6,000. Could I hand the flat back clean instead?",
+       "askHi": "सफ़ाई का तय शुल्क ₹6,000 है। क्या मैं घर साफ़ करके लौटा सकता हूँ?",
+       "sources": [
+        "paint"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant hands back the premises in a clean condition, and no fixed amount is deducted for this."
+       }
+      }
+     ]
+    }
+   ],
+   "other": [
+    "c2"
+   ],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 32000
+    },
+    {
+     "id": "deposit",
+     "amount": 320000
+    }
+   ],
+   "total": 352000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 320000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 640000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 320000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 640000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 224000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 544000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 224000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 544000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 96000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 416000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 96000
+     },
+     {
+      "id": "lockinForfeit",
+      "amount": 320000
+     }
+    ],
+    "total": 416000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [
+     {
+      "id": "painting",
+      "amount": 32000
+     },
+     {
+      "id": "cleaning",
+      "amount": 6000
+     }
+    ],
+    "total": 38000,
+    "depositBack": 282000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 96000
+     },
+     {
+      "id": "painting",
+      "amount": 32000
+     },
+     {
+      "id": "cleaning",
+      "amount": 6000
+     }
+    ],
+    "total": 134000,
+    "depositBack": 186000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "fair sample",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "SAMPLE RESIDENTIAL AGREEMENT This agreement is made on 2 January 2027 in Pune between Sample Owner (the \"Owner\") and Sample Tenant (the \"Tenant\") for Flat 11, Sample Heights, Kothrud, Pune, a two bedroom flat.",
+    "kind": "preamble"
+   },
+   {
+    "id": "c2",
+    "number": "1",
+    "heading": "Term",
+    "text": "The flat is let to the Tenant for a period of 11 (eleven) months starting on 2 January 2027.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "2",
+    "heading": "Rent",
+    "text": "The Tenant shall pay a monthly rent of Rs. 24,000/- on or before the 7th of each month. If the rent is paid after the 12th, a single late fee of Rs. 500 applies. If the agreement is renewed, the rent shall be increased by 5%.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "3",
+    "heading": "Security deposit",
+    "text": "The Tenant has paid a refundable security deposit of Rs. 48,000/-, equal to two months' rent. The Owner shall refund the deposit within 15 days of the Tenant moving out. Only unpaid dues and the cost of damage beyond normal wear and tear may be deducted, with bills.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "4",
+    "heading": "Lock-in",
+    "text": "Both the Owner and the Tenant agree to a lock-in of three months from the start date. If either side ends the agreement during the lock-in, that side pays one month's rent to the other.",
+    "kind": "clause"
+   },
+   {
+    "id": "c6",
+    "number": "5",
+    "heading": "Notice",
+    "text": "After the lock-in, either side may end this agreement by giving one month's written notice.",
+    "kind": "clause"
+   },
+   {
+    "id": "c7",
+    "number": "6",
+    "heading": "Repairs",
+    "text": "The Owner shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring, at the Owner's cost. The Tenant takes care of minor day-to-day repairs up to Rs. 1,000 each.",
+    "kind": "clause"
+   },
+   {
+    "id": "c8",
+    "number": "7",
+    "heading": "Visitors",
+    "text": "The Tenant's family and guests may visit and stay. The Tenant informs the Owner if a guest stays longer than 14 nights. The Tenant follows the published rules of the building.",
+    "kind": "clause"
+   },
+   {
+    "id": "c9",
+    "number": "8",
+    "heading": "Entry",
+    "text": "The Owner may enter the flat between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency.",
+    "kind": "clause"
+   },
+   {
+    "id": "c10",
+    "number": "9",
+    "heading": "Bills",
+    "text": "The Tenant pays electricity and gas bills by meter reading. The Tenant pays the society maintenance charge of Rs. 2,200 a month. Property tax is paid by the Owner.",
+    "kind": "clause"
+   },
+   {
+    "id": "c11",
+    "number": "10",
+    "heading": "Handover",
+    "text": "Both sides inspect the flat together on the first and the last day and sign a list of fittings with photographs. The Tenant is not charged for normal wear and tear.",
+    "kind": "clause"
+   },
+   {
+    "id": "c12",
+    "number": "11",
+    "heading": "Stamp duty",
+    "text": "The stamp duty and registration charges of Rs. 1,600 for this agreement are paid by the Tenant.",
+    "kind": "clause"
+   },
+   {
+    "id": "c13",
+    "number": "",
+    "heading": "",
+    "text": "IN WITNESS WHEREOF both sides have signed this agreement. Sample Owner Sample Tenant",
+    "kind": "signature"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 24000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 48000,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "refundDays": {
+     "value": 15,
+     "clause": "c4",
+     "sentence": 1
+    },
+    "term": {
+     "value": 11,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "lockin": {
+     "value": 3,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "lockinPenalty": {
+     "value": 1,
+     "clause": "c5",
+     "sentence": 1
+    },
+    "noticeTenant": {
+     "value": 1,
+     "clause": "c6",
+     "sentence": 0
+    },
+    "noticeOwner": {
+     "value": 1,
+     "clause": "c6",
+     "sentence": 0
+    },
+    "increase": {
+     "value": 5,
+     "clause": "c3",
+     "sentence": 2
+    },
+    "lateFlat": {
+     "value": 500,
+     "clause": "c3",
+     "sentence": 1
+    },
+    "maintenance": {
+     "value": 2200,
+     "clause": "c10",
+     "sentence": 1
+    },
+    "agreementCost": {
+     "value": 1600,
+     "clause": "c12",
+     "sentence": 0
+    }
+   },
+   "numbers": {
+    "rent": 24000,
+    "deposit": 48000,
+    "refundDays": 15,
+    "term": 11,
+    "lockin": 3,
+    "lockinPenalty": 1,
+    "noticeTenant": 1,
+    "noticeOwner": 1,
+    "increase": 5,
+    "lateFlat": 500,
+    "maintenance": 2200,
+    "agreementCost": 1600,
+    "depositMonths": 2,
+    "twoMonthsRent": 48000,
+    "rentAfterIncrease": 25200,
+    "increaseYear": 14400
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "open",
+     "weight": 13.2,
+     "short": "2 months of rent",
+     "shortHi": "2 महीने का किराया",
+     "reading": "You pay a deposit of ₹48,000, as much as 2 months of rent. It comes back within 15 days of moving out. Deductions should come with bills.",
+     "readingHi": "आप ₹48,000 की जमा राशि देते हैं, यानी 2 महीने का किराया. घर छोड़ने के 15 दिन के भीतर यह वापस मिलती है। कटौती का बिल माँगें।",
+     "main": "c4",
+     "findings": []
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "open",
+     "weight": 13,
+     "short": "₹24,000 a month",
+     "shortHi": "₹24,000 हर महीने",
+     "reading": "You pay ₹24,000 a month in rent. It goes up by 5% when the agreement is renewed.",
+     "readingHi": "आप हर महीने ₹24,000 किराया देते हैं। नवीनीकरण पर यह 5% बढ़ता है।",
+     "main": "c3",
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "open",
+     "weight": 10.25,
+     "short": "3 months",
+     "shortHi": "3 महीने",
+     "reading": "You agree to stay at least 3 months. Leaving earlier costs 1 month of rent. After that you only need to give notice.",
+     "readingHi": "आप कम से कम 3 महीने रहने को राज़ी होते हैं। पहले छोड़ने पर 1 महीना का किराया देना होगा। उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+     "main": "c5",
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c6"
+     ],
+     "verdict": "open",
+     "weight": 11.2,
+     "short": "1 month",
+     "shortHi": "1 महीना",
+     "reading": "To leave, you give 1 month of notice. The owner gives you 1 month.",
+     "readingHi": "घर छोड़ने के लिए आप 1 महीना का नोटिस देते हैं। मालिक आपको 1 महीना का नोटिस देते हैं।",
+     "main": "c6",
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [
+      "c7"
+     ],
+     "verdict": "open",
+     "weight": 11,
+     "short": "Big ones on the owner",
+     "shortHi": "बड़ी मरम्मत मालिक की",
+     "reading": "The owner pays for structural and major repairs. You look after the small everyday ones.",
+     "readingHi": "ढाँचे की और बड़ी मरम्मत मालिक कराते हैं। रोज़ की छोटी मरम्मत आप देखते हैं।",
+     "main": "c7",
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [
+      "c8"
+     ],
+     "verdict": "open",
+     "weight": 8,
+     "short": "Guests are welcome",
+     "shortHi": "मेहमान आ सकते हैं",
+     "reading": "You can have guests, and live normally in your home. The building's own rules still apply.",
+     "readingHi": "आपके मेहमान आ सकते हैं और आप अपने घर में सामान्य ढंग से रह सकते हैं। सोसायटी के नियम फिर भी लागू हैं।",
+     "main": "c8",
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [
+      "c9"
+     ],
+     "verdict": "open",
+     "weight": 8,
+     "short": "With a day's notice",
+     "shortHi": "एक दिन पहले बताकर",
+     "reading": "The owner tells you first, then comes at a reasonable hour. Emergencies are the exception.",
+     "readingHi": "मालिक पहले बताते हैं, फिर ठीक समय पर आते हैं। आपात स्थिति इसका अपवाद है।",
+     "main": "c9",
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c10"
+     ],
+     "verdict": "open",
+     "weight": 9,
+     "short": "₹2,200 a month and the meter",
+     "shortHi": "₹2,200 महीना और मीटर",
+     "reading": "You pay for the electricity and water you use. Building maintenance is ₹2,200 a month.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं। सोसायटी का रखरखाव ₹2,200 महीना है।",
+     "main": "c10",
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [
+      "c11"
+     ],
+     "verdict": "open",
+     "weight": 10,
+     "short": "Checked together",
+     "shortHi": "साथ मिलकर जाँच",
+     "reading": "You check the flat together at the start and at the end. Normal wear and tear is not your bill.",
+     "readingHi": "शुरू और आख़िर में आप दोनों साथ मिलकर घर देखते हैं। सामान्य घिसावट का ख़र्च आपका नहीं है।",
+     "main": "c11",
+     "findings": []
+    }
+   ],
+   "other": [
+    "c2",
+    "c12"
+   ],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 24000
+    },
+    {
+     "id": "deposit",
+     "amount": 48000
+    },
+    {
+     "id": "maintenance",
+     "amount": 2200
+    },
+    {
+     "id": "agreementCost",
+     "amount": 1600
+    }
+   ],
+   "total": 75800
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinPenalty",
+      "amount": 24000
+     }
+    ],
+    "total": 24000,
+    "depositBack": 24000,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinPenalty",
+      "amount": 24000
+     },
+     {
+      "id": "noticeRent",
+      "amount": 24000
+     }
+    ],
+    "total": 48000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 48000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 24000
+     }
+    ],
+    "total": 24000,
+    "depositBack": 24000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 48000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 24000
+     }
+    ],
+    "total": 24000,
+    "depositBack": 24000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 48000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 24000
+     }
+    ],
+    "total": 24000,
+    "depositBack": 24000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "leave and licence wording, Mumbai style",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "LEAVE AND LICENCE AGREEMENT Between the Licensor and the Licensee for Flat 7.",
+    "kind": "preamble"
+   },
+   {
+    "id": "c2",
+    "number": "1",
+    "heading": "Licence period",
+    "text": "The licence is granted for a period of 36 months commencing from 1 February 2027.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "2",
+    "heading": "Licence fee and deposit",
+    "text": "The Licensee shall pay a monthly licence fee of ₹55,000 and an interest free refundable deposit of ₹2,00,000. The Licensor shall refund the deposit on the date the Licensee hands over vacant possession. The licence fee shall be enhanced by 5% every 12 months.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "3",
+    "heading": "Lock-in",
+    "text": "Both parties agree to a lock-in period of 6 months. If either party terminates during the lock-in it shall pay the licence fee for the remaining months of the lock-in.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "4",
+    "heading": "Termination",
+    "text": "After the lock-in either party may terminate by giving 2 months' notice in writing.",
+    "kind": "clause"
+   },
+   {
+    "id": "c6",
+    "number": "5",
+    "heading": "Maintenance",
+    "text": "The Licensor shall pay the society maintenance charges and property tax. The Licensee shall pay electricity and piped gas bills as per the meter.",
+    "kind": "clause"
+   },
+   {
+    "id": "c7",
+    "number": "6",
+    "heading": "Inspection",
+    "text": "The Licensor may inspect the premises with prior intimation to the Licensee.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Licensor",
+    "tenant": "Licensee"
+   },
+   "facts": {
+    "rent": {
+     "value": 55000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 200000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "term": {
+     "value": 36,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "lockin": {
+     "value": 6,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "lockinRest": {
+     "value": 1,
+     "clause": "c4",
+     "sentence": 1
+    },
+    "noticeTenant": {
+     "value": 2,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "noticeOwner": {
+     "value": 2,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "increase": {
+     "value": 5,
+     "clause": "c3",
+     "sentence": 2
+    }
+   },
+   "numbers": {
+    "rent": 55000,
+    "deposit": 200000,
+    "term": 36,
+    "lockin": 6,
+    "lockinRest": 1,
+    "noticeTenant": 2,
+    "noticeOwner": 2,
+    "increase": 5,
+    "depositMonths": 3.6,
+    "twoMonthsRent": 110000,
+    "rentAfterIncrease": 57750,
+    "increaseYear": 33000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "shut",
+     "weight": 18.96,
+     "short": "3.6 months of rent",
+     "shortHi": "3.6 महीने का किराया",
+     "reading": "You pay a deposit of ₹2,00,000, as much as 3.6 months of rent. Deductions should come with bills.",
+     "readingHi": "आप ₹2,00,000 की जमा राशि देते हैं, यानी 3.6 महीने का किराया. कटौती का बिल माँगें।",
+     "main": "c3",
+     "findings": [
+      {
+       "id": "deposit-very-high",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 0
+        }
+       ],
+       "short": "3.6 months of rent",
+       "shortHi": "3.6 महीने का किराया",
+       "title": "The deposit is 3.6 months of rent",
+       "titleHi": "जमा राशि 3.6 महीने के किराये जितनी है",
+       "reading": "You hand over ₹2,00,000 before you move in, and it stays with the owner until you leave. The larger it is, the more you depend on their goodwill at the end.",
+       "readingHi": "घर में आने से पहले आप ₹2,00,000 देते हैं और यह आपके जाने तक मालिक के पास रहता है। रकम जितनी बड़ी, आख़िर में आप उतने ही उनकी मर्ज़ी पर निर्भर।",
+       "practice": "Deposits vary a lot by city. The Model Tenancy Act limits a home deposit to two months' rent, but only where a state has adopted it. Asking for less is normal.",
+       "practiceHi": "जमा राशि हर शहर में अलग होती है। मॉडल टेनेंसी एक्ट घर के लिए दो महीने की सीमा रखता है, पर सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है। कम करने को कहना आम बात है।",
+       "ask": "The deposit is ₹2,00,000, which is 3.6 months of rent. Could we bring it down to two months, ₹1,10,000?",
+       "askHi": "जमा राशि ₹2,00,000 है, यानी 3.6 महीने का किराया। क्या इसे दो महीने, ₹1,10,000, किया जा सकता है?",
+       "sources": [
+        "mta",
+        "pib"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Licensee pays a refundable security deposit of two months' rent, ₹1,10,000."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 11.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not state the monthly rent. Every other number in it depends on this one.",
+     "readingHi": "समझौते में महीने का किराया नहीं लिखा है। बाकी सारी रकमें इसी पर टिकी हैं।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "shut",
+     "weight": 15.5,
+     "short": "Leaving early is costly",
+     "shortHi": "पहले जाना महँगा",
+     "reading": "You agree to stay at least 6 months. After that you only need to give notice.",
+     "readingHi": "आप कम से कम 6 महीने रहने को राज़ी होते हैं। उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "lockin-forfeit",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 1
+        }
+       ],
+       "short": "Leaving early is costly",
+       "shortHi": "पहले जाना महँगा",
+       "title": "Leaving early costs you heavily",
+       "titleHi": "जल्दी जाना बहुत महँगा है",
+       "reading": "If you leave before the lock-in ends you pay for months you will not live here, or lose your deposit, or both. Use the month slider on the plan page to see the figure.",
+       "readingHi": "लॉक-इन से पहले गए तो उन महीनों का पैसा देना होगा जिनमें आप यहाँ रहेंगे ही नहीं, या जमा राशि जाएगी, या दोनों। रकम देखने के लिए महीनों वाला स्लाइडर चलाएँ।",
+       "practice": "A fixed charge of one month's rent is easier to accept than open-ended payments.",
+       "practiceHi": "एक महीने के किराये का तय शुल्क, खुले ख़र्च से बेहतर है।",
+       "ask": "If I have to leave during the lock-in, could the charge be one month's rent instead of the full amount?",
+       "askHi": "अगर लॉक-इन में जाना पड़े तो क्या पूरी रकम की जगह एक महीने का किराया लिया जा सकता है?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "If either side ends the agreement during the lock-in, that side pays one month's rent to the other."
+       }
+      }
+     ]
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "open",
+     "weight": 12.4,
+     "short": "2 months",
+     "shortHi": "2 महीने",
+     "reading": "To leave, you give 2 months of notice. The owner gives you 2 months.",
+     "readingHi": "घर छोड़ने के लिए आप 2 महीने का नोटिस देते हैं। मालिक आपको 2 महीने का नोटिस देते हैं।",
+     "main": "c5",
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [
+      "c7"
+     ],
+     "verdict": "ajar",
+     "weight": 10,
+     "short": "Notice, but how much?",
+     "shortHi": "सूचना, पर कितनी?",
+     "reading": "The owner tells you first, then comes at a reasonable hour. Emergencies are the exception.",
+     "readingHi": "मालिक पहले बताते हैं, फिर ठीक समय पर आते हैं। आपात स्थिति इसका अपवाद है।",
+     "main": "c7",
+     "findings": [
+      {
+       "id": "entry-no-hours",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c7",
+         "sentence": 0
+        }
+       ],
+       "short": "Notice, but how much?",
+       "shortHi": "सूचना, पर कितनी?",
+       "title": "How much warning is not written",
+       "titleHi": "कितना पहले बताएँगे, यह नहीं लिखा",
+       "reading": "The owner will tell you before coming. It could be a day before, or from the gate.",
+       "readingHi": "मालिक आने से पहले बताएँगे। वह एक दिन पहले भी हो सकता है और गेट से भी।",
+       "practice": "Twenty-four hours is the figure in the Model Tenancy Act, where a state has adopted it. It is a fair one to ask for anywhere.",
+       "practiceHi": "मॉडल टेनेंसी एक्ट में चौबीस घंटे लिखे हैं, जहाँ राज्य ने इसे अपनाया है। कहीं भी इतना माँगना ठीक है।",
+       "ask": "Could we say how much notice you give before visiting? 24 hours by message would work for me.",
+       "askHi": "क्या हम लिख सकते हैं कि आने से कितना पहले बताएँगे? मेरे लिए 24 घंटे पहले संदेश ठीक रहेगा।",
+       "sources": [
+        "mta"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Licensor may enter the premises between 9 am and 7 pm after giving at least 24 hours' notice by message, except in an emergency."
+       }
+      }
+     ]
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c6"
+     ],
+     "verdict": "open",
+     "weight": 9,
+     "short": "By the meter",
+     "shortHi": "मीटर के हिसाब से",
+     "reading": "You pay for the electricity and water you use.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।",
+     "main": "c6",
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [
+    "c2"
+   ],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 55000
+    },
+    {
+     "id": "deposit",
+     "amount": 200000
+    }
+   ],
+   "total": 255000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 275000
+     }
+    ],
+    "total": 275000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 275000
+     }
+    ],
+    "total": 275000,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 110000
+     }
+    ],
+    "total": 110000,
+    "depositBack": 90000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 110000
+     }
+    ],
+    "total": 110000,
+    "depositBack": 90000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 200000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 110000
+     }
+    ],
+    "total": 110000,
+    "depositBack": 90000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 200000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 110000
+     }
+    ],
+    "total": 110000,
+    "depositBack": 90000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "no numbers on the clauses, paragraphs only",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "This rental agreement is between the Landlord and the Tenant for a flat in Noida.",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "",
+    "heading": "",
+    "text": "The tenancy is for a period of eleven months starting on 5 January 2027.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "",
+    "heading": "",
+    "text": "The Tenant will pay Rs 18000 per month as rent by the 10th of every month. If the rent is not paid by then, a fine of Rs 200 per day will be charged.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "",
+    "heading": "",
+    "text": "A security deposit of two months rent has been paid and will be adjusted by the Landlord as he thinks fit.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "",
+    "heading": "",
+    "text": "The Landlord may terminate this agreement at any time without assigning any reason and the Tenant must vacate immediately. The Tenant shall give one month notice.",
+    "kind": "clause"
+   },
+   {
+    "id": "c6",
+    "number": "",
+    "heading": "No pets and no non-vegetarian food allowed",
+    "text": "Visitors are not allowed after 9 pm.",
+    "kind": "clause"
+   },
+   {
+    "id": "c7",
+    "number": "",
+    "heading": "",
+    "text": "Electricity will be paid by the Tenant as per sub meter. If there is any dispute the Landlord may disconnect the electricity and water supply.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Landlord",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 18000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "depositStated": {
+     "value": 2,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "term": {
+     "value": 11,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "noticeTenant": {
+     "value": 1,
+     "clause": "c5",
+     "sentence": 1
+    },
+    "latePerDay": {
+     "value": 200,
+     "clause": "c3",
+     "sentence": 1
+    }
+   },
+   "numbers": {
+    "rent": 18000,
+    "depositStated": 2,
+    "term": 11,
+    "noticeTenant": 1,
+    "latePerDay": 200,
+    "deposit": 36000,
+    "depositMonths": 2,
+    "twoMonthsRent": 36000,
+    "lateShare": 33.3,
+    "lateTenDays": 2000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "shut",
+     "weight": 18.2,
+     "short": "Deductions without bills",
+     "shortHi": "बिना बिल कटौती",
+     "reading": "You pay a deposit of ₹36,000, as much as 2 months of rent. Deductions should come with bills.",
+     "readingHi": "आप ₹36,000 की जमा राशि देते हैं, यानी 2 महीने का किराया. कटौती का बिल माँगें।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "deposit-discretion",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "Deductions without bills",
+       "shortHi": "बिना बिल कटौती",
+       "title": "The owner decides the deductions alone",
+       "titleHi": "कटौती सिर्फ़ मालिक तय करते हैं",
+       "reading": "The owner can cut any amount from your deposit without showing you a bill. You would have nothing to argue with.",
+       "readingHi": "मालिक बिना बिल दिखाए आपकी जमा राशि से कोई भी रकम काट सकते हैं। आपके पास कहने को कुछ नहीं रहेगा।",
+       "practice": "Ask for two limits: only unpaid dues and real damage, and always with bills.",
+       "practiceHi": "दो सीमाएँ माँगें: सिर्फ़ बकाया और असली नुकसान, और हमेशा बिल के साथ।",
+       "ask": "The deposit clause lets deductions be made without bills. Could we limit them to unpaid dues and damage beyond normal wear, with bills?",
+       "askHi": "जमा राशि की शर्त में बिना बिल कटौती हो सकती है। क्या इसे बकाया और सामान्य घिसावट से ज़्यादा नुकसान तक, बिल के साथ, सीमित कर सकते हैं?",
+       "sources": [
+        "paint"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Only unpaid dues and the cost of damage beyond normal wear and tear may be deducted from the deposit, with bills."
+       }
+      },
+      {
+       "id": "deposit-no-date",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "No refund date",
+       "shortHi": "वापसी की तारीख़ नहीं",
+       "title": "No date for getting the deposit back",
+       "titleHi": "जमा राशि कब लौटेगी, यह नहीं लिखा",
+       "reading": "The agreement says you pay a deposit. It does not say by when you get it back, so the owner can take as long as they like.",
+       "readingHi": "समझौते में जमा राशि देने की बात है, पर कब तक वापस मिलेगी यह नहीं लिखा। मालिक जितना चाहें समय ले सकते हैं।",
+       "practice": "A window of 15 to 30 days is commonly written in. The Model Tenancy Act says the same day you hand over the flat, only where a state has adopted it.",
+       "practiceHi": "आम तौर पर 15 से 30 दिन लिखे जाते हैं। मॉडल टेनेंसी एक्ट घर सौंपने वाले दिन ही लौटाने की बात करता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "Could we add a date for returning the deposit, within 15 days of my moving out?",
+       "askHi": "क्या हम जमा राशि लौटाने की तारीख़ जोड़ सकते हैं, मेरे घर छोड़ने के 15 दिन के भीतर?",
+       "sources": [
+        "ipleaders",
+        "mta"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "The Landlord shall refund the deposit within 15 days of the Tenant moving out."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "shut",
+     "weight": 15,
+     "short": "Late fee ₹200 a day",
+     "shortHi": "देरी पर ₹200 रोज़",
+     "reading": "You pay ₹18,000 a month in rent.",
+     "readingHi": "आप हर महीने ₹18,000 किराया देते हैं।",
+     "main": "c3",
+     "findings": [
+      {
+       "id": "rent-late-fee-steep",
+       "verdict": "shut",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 1
+        }
+       ],
+       "short": "Late fee ₹200 a day",
+       "shortHi": "देरी पर ₹200 रोज़",
+       "title": "A late payment grows by ₹200 a day",
+       "titleHi": "देरी पर हर दिन ₹200 जुड़ता है",
+       "reading": "Pay ten days late and you owe ₹2,000 on top of the rent. One delayed salary could cost you that.",
+       "readingHi": "दस दिन की देरी पर किराये के ऊपर ₹2,000 देना होगा। एक बार वेतन देर से आया तो इतना ख़र्च।",
+       "practice": "Ask for a few days of grace and one fixed late fee.",
+       "practiceHi": "कुछ दिन की छूट और एक तय शुल्क माँगें।",
+       "ask": "The late fee is ₹200 a day. Could we make it a single fee of ₹500 after the 10th?",
+       "askHi": "देरी का शुल्क ₹200 रोज़ है। क्या इसे 10 तारीख़ के बाद एक बार का ₹500 कर सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "If the rent is paid after the 10th of the month, a single late fee of ₹500 applies."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "shut",
+     "weight": 15.2,
+     "short": "Owner can end it any day",
+     "shortHi": "मालिक कभी भी ख़त्म करें",
+     "reading": "To leave, you give 1 month of notice.",
+     "readingHi": "घर छोड़ने के लिए आप 1 महीना का नोटिस देते हैं।",
+     "main": "c5",
+     "findings": [
+      {
+       "id": "notice-none-for-you",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c5",
+         "sentence": 0
+        }
+       ],
+       "short": "Owner can end it any day",
+       "shortHi": "मालिक कभी भी ख़त्म करें",
+       "title": "The owner can end this without warning",
+       "titleHi": "मालिक बिना बताए इसे ख़त्म कर सकते हैं",
+       "reading": "Nothing protects you from being asked to leave today.",
+       "readingHi": "आज ही घर छोड़ने को कहा जाए तो आपके पास कोई बचाव नहीं है।",
+       "practice": "Ask for a written notice period that is the same for both sides.",
+       "practiceHi": "लिखित नोटिस की अवधि माँगें जो दोनों पक्षों के लिए बराबर हो।",
+       "ask": "The agreement can be ended without notice to me. Could we add one month's written notice from either side?",
+       "askHi": "मुझे नोटिस दिए बिना समझौता ख़त्म हो सकता है। क्या हम दोनों पक्षों के लिए एक महीने का लिखित नोटिस जोड़ सकते हैं?",
+       "sources": [
+        "tpa106",
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+       }
+      }
+     ]
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [
+      "c6"
+     ],
+     "verdict": "shut",
+     "weight": 11,
+     "short": "No guests allowed",
+     "shortHi": "मेहमान मना हैं",
+     "reading": "You can have guests, and live normally in your home. The building's own rules still apply.",
+     "readingHi": "आपके मेहमान आ सकते हैं और आप अपने घर में सामान्य ढंग से रह सकते हैं। सोसायटी के नियम फिर भी लागू हैं।",
+     "main": "c6",
+     "findings": [
+      {
+       "id": "house-guests-banned",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c6",
+         "sentence": 0
+        }
+       ],
+       "short": "No guests allowed",
+       "shortHi": "मेहमान मना हैं",
+       "title": "Your guests are not allowed",
+       "titleHi": "आपके मेहमान नहीं आ सकते",
+       "reading": "Parents, a friend from out of town, a cousin with an exam: none of them may stay, and breaking this could cost you the home.",
+       "readingHi": "माता-पिता, बाहर से आया दोस्त या परीक्षा देने आया रिश्तेदार, कोई नहीं रुक सकता, और यह शर्त तोड़ने पर घर जा सकता है।",
+       "practice": "Many agreements allow short stays and ask you to tell the owner about long ones.",
+       "practiceHi": "कई समझौते थोड़े दिन रुकने देते हैं और लंबे समय के लिए बताने को कहते हैं।",
+       "ask": "The agreement does not allow guests. Could we allow family and friends to visit and stay for short periods?",
+       "askHi": "समझौते में मेहमान मना हैं। क्या हम परिवार और दोस्तों को आने और थोड़े दिन रुकने की अनुमति लिख सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant's family and guests may visit and stay for short periods."
+       }
+      }
+     ]
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c7"
+     ],
+     "verdict": "shut",
+     "weight": 13,
+     "short": "Supply can be cut",
+     "shortHi": "सप्लाई काटी जा सकती है",
+     "reading": "You pay for the electricity and water you use.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।",
+     "main": "c7",
+     "findings": [
+      {
+       "id": "bills-cut-off",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c7",
+         "sentence": 1
+        }
+       ],
+       "short": "Supply can be cut",
+       "shortHi": "सप्लाई काटी जा सकती है",
+       "title": "Your power or water can be cut off",
+       "titleHi": "आपकी बिजली या पानी काटा जा सकता है",
+       "reading": "The owner can switch off the basics to settle an argument with you.",
+       "readingHi": "बहस होने पर मालिक बुनियादी सुविधाएँ बंद कर सकते हैं।",
+       "practice": "The Model Tenancy Act does not let a landlord withhold essential supplies such as water and electricity. It applies only where a state has adopted it.",
+       "practiceHi": "मॉडल टेनेंसी एक्ट मकान मालिक को पानी और बिजली जैसी ज़रूरी आपूर्ति रोकने नहीं देता। यह वहीं लागू है जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "The agreement lets the electricity or water be cut off. Could we take that out?",
+       "askHi": "समझौते में बिजली या पानी काटने की बात है। क्या इसे हटा सकते हैं?",
+       "sources": [
+        "mta"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Landlord shall not interrupt the electricity or water supply to the premises for any reason."
+       }
+      }
+     ]
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [
+    "c1",
+    "c2"
+   ],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 18000
+    },
+    {
+     "id": "deposit",
+     "amount": 36000
+    }
+   ],
+   "total": 54000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 36000,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 18000
+     }
+    ],
+    "total": 18000,
+    "depositBack": 18000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 36000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 18000
+     }
+    ],
+    "total": 18000,
+    "depositBack": 18000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 36000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 18000
+     }
+    ],
+    "total": 18000,
+    "depositBack": 18000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 36000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 18000
+     }
+    ],
+    "total": 18000,
+    "depositBack": 18000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "amounts in lakh, two dot numbering, lock-in on the tenant only",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "1",
+    "heading": "",
+    "text": "1 The Lessor lets the premises to the Lessee for a term of 2 years. 1.2 The rent shall be Rs. 1.2 lakh per month, payable in advance.",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "2",
+    "heading": "",
+    "text": "1 The Lessee has deposited Rs. 3 lakhs as security deposit, refundable within 30 days of vacating. 2.2 The Lessee shall not vacate before six months.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "3",
+    "heading": "",
+    "text": "1 The Lessor may revise the rent at any time at its sole discretion. 3.2 The Lessee shall give 60 days notice before leaving.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "4",
+    "heading": "",
+    "text": "1 The Lessee shall carry out day to day repairs. 4.2 The premises shall be handed over in the same condition, normal wear and tear excepted.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Lessor",
+    "tenant": "Lessee"
+   },
+   "facts": {
+    "rent": {
+     "value": 120000,
+     "clause": "c1",
+     "sentence": 1
+    },
+    "deposit": {
+     "value": 300000,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "refundDays": {
+     "value": 30,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "term": {
+     "value": 24,
+     "clause": "c1",
+     "sentence": 0
+    },
+    "lockin": {
+     "value": 6,
+     "clause": "c2",
+     "sentence": 1
+    },
+    "noticeTenant": {
+     "value": 2,
+     "clause": "c3",
+     "sentence": 1
+    }
+   },
+   "numbers": {
+    "rent": 120000,
+    "deposit": 300000,
+    "refundDays": 30,
+    "term": 24,
+    "lockin": 6,
+    "noticeTenant": 2,
+    "depositMonths": 2.5,
+    "twoMonthsRent": 240000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c2"
+     ],
+     "verdict": "ajar",
+     "weight": 15.75,
+     "short": "2.5 months of rent",
+     "shortHi": "2.5 महीने का किराया",
+     "reading": "You pay a deposit of ₹3,00,000, as much as 2.5 months of rent. It comes back within 30 days of moving out. Deductions should come with bills.",
+     "readingHi": "आप ₹3,00,000 की जमा राशि देते हैं, यानी 2.5 महीने का किराया. घर छोड़ने के 30 दिन के भीतर यह वापस मिलती है। कटौती का बिल माँगें।",
+     "main": "c2",
+     "findings": [
+      {
+       "id": "deposit-high",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c2",
+         "sentence": 0
+        }
+       ],
+       "short": "2.5 months of rent",
+       "shortHi": "2.5 महीने का किराया",
+       "title": "The deposit is a little high",
+       "titleHi": "जमा राशि थोड़ी ज़्यादा है",
+       "reading": "You hand over ₹3,00,000, as much as 2.5 months of rent, and get it back when you leave.",
+       "readingHi": "आप ₹3,00,000 देते हैं, यानी 2.5 महीने का किराया, और जाते समय वापस पाते हैं।",
+       "practice": "Two to three months is common in many cities. The Model Tenancy Act limits it to two, only where a state has adopted it.",
+       "practiceHi": "कई शहरों में दो से तीन महीने आम है। मॉडल टेनेंसी एक्ट दो महीने की सीमा रखता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "The deposit is ₹3,00,000. Could we make it two months' rent, ₹2,40,000?",
+       "askHi": "जमा राशि ₹3,00,000 है। क्या इसे दो महीने का किराया, ₹2,40,000, किया जा सकता है?",
+       "sources": [
+        "mta"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Lessee pays a refundable security deposit of two months' rent, ₹2,40,000."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c1",
+      "c3"
+     ],
+     "verdict": "shut",
+     "weight": 17,
+     "short": "Can rise any time",
+     "shortHi": "कभी भी बढ़ सकता है",
+     "reading": "You pay ₹1,20,000 a month in rent.",
+     "readingHi": "आप हर महीने ₹1,20,000 किराया देते हैं।",
+     "main": "c3",
+     "findings": [
+      {
+       "id": "rent-open-increase",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 0
+        }
+       ],
+       "short": "Can rise any time",
+       "shortHi": "कभी भी बढ़ सकता है",
+       "title": "The rent can go up whenever the owner decides",
+       "titleHi": "मालिक जब चाहें किराया बढ़ा सकते हैं",
+       "reading": "There is no fixed number and no fixed date. You cannot plan for a rent you cannot see.",
+       "readingHi": "न कोई तय रकम है, न तय तारीख़। जो किराया दिखता ही नहीं, उसकी तैयारी नहीं हो सकती।",
+       "practice": "A clear percentage, once a year, is the usual way to write it. About 5 to 10 percent is common.",
+       "practiceHi": "साल में एक बार, साफ़ प्रतिशत, यही आम तरीक़ा है। लगभग 5 से 10 प्रतिशत आम है।",
+       "ask": "The rent can be changed at any time. Could we write a fixed increase instead, 5% on renewal?",
+       "askHi": "किराया कभी भी बदला जा सकता है। क्या हम तय बढ़ोतरी लिख सकते हैं, नवीनीकरण पर 5%?",
+       "sources": [
+        "nobroker",
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "If the agreement is renewed, the rent increases by 5%. The rent does not change before that."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lockin",
+     "clauses": [
+      "c2"
+     ],
+     "verdict": "ajar",
+     "weight": 14.5,
+     "short": "Binds only you",
+     "shortHi": "सिर्फ़ आप पर लागू",
+     "reading": "You agree to stay at least 6 months. After that you only need to give notice.",
+     "readingHi": "आप कम से कम 6 महीने रहने को राज़ी होते हैं। उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+     "main": "c2",
+     "findings": [
+      {
+       "id": "lockin-one-way",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c2",
+         "sentence": 1
+        }
+       ],
+       "short": "Binds only you",
+       "shortHi": "सिर्फ़ आप पर लागू",
+       "title": "The lock-in binds only you",
+       "titleHi": "लॉक-इन सिर्फ़ आप पर लागू है",
+       "reading": "You must stay 6 months. Nothing says the owner has to keep you that long.",
+       "readingHi": "आपको 6 महीने रहना ही है। मालिक आपको तब तक रखेंगे, यह कहीं नहीं लिखा।",
+       "practice": "A lock-in is a promise. Ask for it to go both ways.",
+       "practiceHi": "लॉक-इन एक वादा है। कहें कि यह दोनों तरफ़ से हो।",
+       "ask": "The lock-in applies only to me. Could we make it apply to both of us?",
+       "askHi": "लॉक-इन सिर्फ़ मुझ पर लागू है। क्या इसे हम दोनों पर लागू कर सकते हैं?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "The lock-in binds both the Lessor and the Lessee."
+       }
+      }
+     ]
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "ajar",
+     "weight": 14.4,
+     "short": "Only yours is written",
+     "shortHi": "सिर्फ़ आपका लिखा है",
+     "reading": "To leave, you give 2 months of notice.",
+     "readingHi": "घर छोड़ने के लिए आप 2 महीने का नोटिस देते हैं।",
+     "main": "c3",
+     "findings": [
+      {
+       "id": "notice-owner-silent",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 1
+        }
+       ],
+       "short": "Only yours is written",
+       "shortHi": "सिर्फ़ आपका लिखा है",
+       "title": "It says what you give, not what you get",
+       "titleHi": "आपको क्या देना है लिखा है, क्या मिलेगा नहीं",
+       "reading": "You give 2 months of notice. The agreement does not say how much warning the owner gives you.",
+       "readingHi": "आप 2 महीने का नोटिस देते हैं। मालिक आपको कितना पहले बताएँगे, यह नहीं लिखा।",
+       "practice": "Ask for the same notice on both sides.",
+       "practiceHi": "दोनों तरफ़ बराबर नोटिस माँगें।",
+       "ask": "Only my notice period is written. Could we add that you also give one month's notice?",
+       "askHi": "सिर्फ़ मेरे नोटिस की अवधि लिखी है। क्या हम जोड़ सकते हैं कि आप भी एक महीने का नोटिस देंगे?",
+       "sources": [
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "Either side may end this agreement by giving one month's written notice."
+       }
+      }
+     ]
+    },
+    {
+     "id": "repairs",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "ajar",
+     "weight": 13,
+     "short": "Big repairs not covered",
+     "shortHi": "बड़ी मरम्मत नहीं लिखी",
+     "reading": "The owner pays for structural and major repairs. You look after the small everyday ones.",
+     "readingHi": "ढाँचे की और बड़ी मरम्मत मालिक कराते हैं। रोज़ की छोटी मरम्मत आप देखते हैं।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "repairs-big-silent",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "Big repairs not covered",
+       "shortHi": "बड़ी मरम्मत नहीं लिखी",
+       "title": "Nobody is named for the big repairs",
+       "titleHi": "बड़ी मरम्मत के लिए किसी का नाम नहीं",
+       "reading": "The clause covers small repairs and stays quiet about seepage, pipes and wiring. Those are the expensive ones.",
+       "readingHi": "शर्त में छोटी मरम्मत है, पर सीलन, पाइप और वायरिंग पर चुप्पी है। महँगी यही होती हैं।",
+       "practice": "Ask for one sentence that puts structural and major repairs with the owner.",
+       "practiceHi": "एक वाक्य माँगें जो ढाँचे की और बड़ी मरम्मत मालिक पर रखे।",
+       "ask": "The repairs clause does not mention big repairs. Could we add that structural and major repairs are yours?",
+       "askHi": "मरम्मत की शर्त में बड़ी मरम्मत का ज़िक्र नहीं है। क्या हम जोड़ सकते हैं कि ढाँचे की और बड़ी मरम्मत आपकी होगी?",
+       "sources": [
+        "mta"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "The Lessor shall carry out structural and major repairs, including seepage, plumbing pipes and electrical wiring."
+       }
+      }
+     ]
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+     "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "ajar",
+     "weight": 12,
+     "short": "No check together",
+     "shortHi": "साथ में जाँच नहीं",
+     "reading": "You check the flat together at the start and at the end. Normal wear and tear is not your bill.",
+     "readingHi": "शुरू और आख़िर में आप दोनों साथ मिलकर घर देखते हैं। सामान्य घिसावट का ख़र्च आपका नहीं है।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "handover-no-check",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 1
+        }
+       ],
+       "short": "No check together",
+       "shortHi": "साथ में जाँच नहीं",
+       "title": "Nobody checks the flat together",
+       "titleHi": "घर की जाँच साथ मिलकर नहीं होती",
+       "reading": "There is no joint inspection and no list of what was there on day one. At the end it is your word against theirs.",
+       "readingHi": "न साथ में जाँच है, न पहले दिन के सामान की सूची। आख़िर में आपकी बात बनाम उनकी बात रह जाएगी।",
+       "practice": "Take dated photos on the first day and send them to the owner. Ask for a joint check in the agreement.",
+       "practiceHi": "पहले दिन तारीख़ वाली तस्वीरें लेकर मालिक को भेजें। समझौते में साथ मिलकर जाँच माँगें।",
+       "ask": "Could we add a joint inspection with photos on the first and last day?",
+       "askHi": "क्या हम पहले और आख़िरी दिन तस्वीरों के साथ मिलकर जाँच जोड़ सकते हैं?",
+       "sources": [
+        "tpa108"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "Both sides inspect the premises together on the first and the last day and sign a list of fittings with photographs."
+       }
+      }
+     ]
+    }
+   ],
+   "other": [],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 120000
+    },
+    {
+     "id": "deposit",
+     "amount": 300000
+    }
+   ],
+   "total": 420000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 600000
+     }
+    ],
+    "total": 600000,
+    "depositBack": 0,
+    "assumed": true
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 600000
+     }
+    ],
+    "total": 600000,
+    "depositBack": 0,
+    "assumed": true
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 240000
+     }
+    ],
+    "total": 240000,
+    "depositBack": 60000,
+    "assumed": true
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 240000
+     }
+    ],
+    "total": 240000,
+    "depositBack": 60000,
+    "assumed": true
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 300000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 240000
+     }
+    ],
+    "total": 240000,
+    "depositBack": 60000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 300000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 240000
+     }
+    ],
+    "total": 240000,
+    "depositBack": 60000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "steep increase inside the rent sentence",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "1",
+    "heading": "",
+    "text": "The monthly rent is Rs. 15,000 and shall be increased by 15% every 11 months.",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "2",
+    "heading": "",
+    "text": "The deposit is Rs. 30,000, returned within 15 days of vacating.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "3",
+    "heading": "",
+    "text": "The Tenant shall give one month's notice and the Owner shall give one month's notice before ending the agreement.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "4",
+    "heading": "",
+    "text": "Rs. 5,000 shall be deducted for painting at the time of handing over the flat.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 15000,
+     "clause": "c1",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 30000,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "refundDays": {
+     "value": 15,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "noticeTenant": {
+     "value": 1,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "noticeOwner": {
+     "value": 1,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "increase": {
+     "value": 15,
+     "clause": "c1",
+     "sentence": 0
+    },
+    "painting": {
+     "value": 5000,
+     "clause": "c4",
+     "sentence": 0
+    }
+   },
+   "numbers": {
+    "rent": 15000,
+    "deposit": 30000,
+    "refundDays": 15,
+    "noticeTenant": 1,
+    "noticeOwner": 1,
+    "increase": 15,
+    "painting": 5000,
+    "depositMonths": 2,
+    "paintingCost": 5000,
+    "twoMonthsRent": 30000,
+    "paintingShare": 0.33,
+    "rentAfterIncrease": 17250,
+    "increaseYear": 27000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c2"
+     ],
+     "verdict": "open",
+     "weight": 13.2,
+     "short": "2 months of rent",
+     "shortHi": "2 महीने का किराया",
+     "reading": "You pay a deposit of ₹30,000, as much as 2 months of rent. It comes back within 15 days of moving out. Deductions should come with bills.",
+     "readingHi": "आप ₹30,000 की जमा राशि देते हैं, यानी 2 महीने का किराया. घर छोड़ने के 15 दिन के भीतर यह वापस मिलती है। कटौती का बिल माँगें।",
+     "main": "c2",
+     "findings": []
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c1"
+     ],
+     "verdict": "shut",
+     "weight": 16,
+     "short": "Up 15% a year",
+     "shortHi": "हर साल 15% ज़्यादा",
+     "reading": "You pay ₹15,000 a month in rent. It goes up by 15% when the agreement is renewed.",
+     "readingHi": "आप हर महीने ₹15,000 किराया देते हैं। नवीनीकरण पर यह 15% बढ़ता है।",
+     "main": "c1",
+     "findings": [
+      {
+       "id": "rent-steep-increase",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c1",
+         "sentence": 0
+        }
+       ],
+       "short": "Up 15% a year",
+       "shortHi": "हर साल 15% ज़्यादा",
+       "title": "The rent goes up by 15%",
+       "titleHi": "किराया 15% बढ़ता है",
+       "reading": "If you renew, the rent rises from ₹15,000 to ₹17,250 a month. That is ₹27,000 more over a year.",
+       "readingHi": "नवीनीकरण पर किराया ₹15,000 से ₹17,250 महीना हो जाएगा। साल भर में यह ₹27,000 ज़्यादा है।",
+       "practice": "About 5 to 10 percent a year is usual for homes.",
+       "practiceHi": "घरों के लिए साल में लगभग 5 से 10 प्रतिशत आम है।",
+       "ask": "The rent goes up by 15% on renewal. Could we agree on 5%?",
+       "askHi": "नवीनीकरण पर किराया 15% बढ़ता है। क्या हम 5% पर राज़ी हो सकते हैं?",
+       "sources": [
+        "nobroker",
+        "ipleaders"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "If the agreement is renewed, the rent increases by 5%."
+       }
+      }
+     ]
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "open",
+     "weight": 11.2,
+     "short": "1 month",
+     "shortHi": "1 महीना",
+     "reading": "To leave, you give 1 month of notice. The owner gives you 1 month.",
+     "readingHi": "घर छोड़ने के लिए आप 1 महीना का नोटिस देते हैं। मालिक आपको 1 महीना का नोटिस देते हैं।",
+     "main": "c3",
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+     "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "shut",
+     "weight": 15.99,
+     "short": "₹5,000 for painting",
+     "shortHi": "पुताई के ₹5,000",
+     "reading": "You check the flat together at the start and at the end. Normal wear and tear is not your bill.",
+     "readingHi": "शुरू और आख़िर में आप दोनों साथ मिलकर घर देखते हैं। सामान्य घिसावट का ख़र्च आपका नहीं है।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "handover-painting",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "₹5,000 for painting",
+       "shortHi": "पुताई के ₹5,000",
+       "title": "You pay ₹5,000 for painting, however you leave it",
+       "titleHi": "घर कैसा भी छोड़ें, पुताई के ₹5,000 देने हैं",
+       "reading": "Keep the walls spotless and the amount is still cut from your deposit.",
+       "readingHi": "दीवारें बिलकुल साफ़ रखें तब भी यह रकम आपकी जमा राशि से कटेगी।",
+       "practice": "A month's rent for painting is a common demand in some cities. The Model Tenancy Act lists whitewashing as the landlord's job unless the agreement says otherwise, only where a state has adopted it.",
+       "practiceHi": "कुछ शहरों में पुताई के लिए एक महीने का किराया माँगना आम है। मॉडल टेनेंसी एक्ट पुताई को मकान मालिक का काम मानता है जब तक समझौते में कुछ और न लिखा हो, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "There is a fixed painting charge of ₹5,000. Could we drop it, and charge only for damage beyond normal wear, with bills?",
+       "askHi": "पुताई का तय शुल्क ₹5,000 है। क्या इसे हटाकर सिर्फ़ सामान्य घिसावट से ज़्यादा नुकसान का ख़र्च, बिल के साथ, रख सकते हैं?",
+       "sources": [
+        "mta",
+        "paint"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "No fixed amount is deducted for painting. The Tenant is not charged for normal wear and tear."
+       }
+      },
+      {
+       "id": "handover-no-check",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "No check together",
+       "shortHi": "साथ में जाँच नहीं",
+       "title": "Nobody checks the flat together",
+       "titleHi": "घर की जाँच साथ मिलकर नहीं होती",
+       "reading": "There is no joint inspection and no list of what was there on day one. At the end it is your word against theirs.",
+       "readingHi": "न साथ में जाँच है, न पहले दिन के सामान की सूची। आख़िर में आपकी बात बनाम उनकी बात रह जाएगी।",
+       "practice": "Take dated photos on the first day and send them to the owner. Ask for a joint check in the agreement.",
+       "practiceHi": "पहले दिन तारीख़ वाली तस्वीरें लेकर मालिक को भेजें। समझौते में साथ मिलकर जाँच माँगें।",
+       "ask": "Could we add a joint inspection with photos on the first and last day?",
+       "askHi": "क्या हम पहले और आख़िरी दिन तस्वीरों के साथ मिलकर जाँच जोड़ सकते हैं?",
+       "sources": [
+        "tpa108"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "Both sides inspect the premises together on the first and the last day and sign a list of fittings with photographs."
+       }
+      }
+     ]
+    }
+   ],
+   "other": [],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 15000
+    },
+    {
+     "id": "deposit",
+     "amount": 30000
+    }
+   ],
+   "total": 45000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 5000,
+    "depositBack": 25000,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 15000
+     },
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 20000,
+    "depositBack": 10000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 5000,
+    "depositBack": 25000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 15000
+     },
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 20000,
+    "depositBack": 10000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 5000,
+    "depositBack": 25000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 15000
+     },
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 20000,
+    "depositBack": 10000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 5000,
+    "depositBack": 25000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 15000
+     },
+     {
+      "id": "painting",
+      "amount": 5000
+     }
+    ],
+    "total": 20000,
+    "depositBack": 10000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "brokerage, stamp duty and move-in charge",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "1",
+    "heading": "",
+    "text": "Monthly rent of INR 42,500 is payable on the 1st of every month.",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "2",
+    "heading": "Security deposit",
+    "text": "Rs. 85,000/-. It will be returned within 7 days of handing over the keys.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "3",
+    "heading": "",
+    "text": "The society charges a one-time move-in fee of Rs. 5,000, paid by the Tenant.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "4",
+    "heading": "",
+    "text": "Brokerage of Rs. 21,250 is payable by the Tenant.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "5",
+    "heading": "",
+    "text": "Stamp duty and registration charges of Rs. 3,400 are shared as agreed and the Tenant pays this amount.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 42500,
+     "clause": "c1",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 85000,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "refundDays": {
+     "value": 7,
+     "clause": "c2",
+     "sentence": 1
+    },
+    "moveInFee": {
+     "value": 5000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "agreementCost": {
+     "value": 3400,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "brokerage": {
+     "value": 21250,
+     "clause": "c4",
+     "sentence": 0
+    }
+   },
+   "numbers": {
+    "rent": 42500,
+    "deposit": 85000,
+    "refundDays": 7,
+    "moveInFee": 5000,
+    "agreementCost": 3400,
+    "brokerage": 21250,
+    "depositMonths": 2,
+    "twoMonthsRent": 85000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c2"
+     ],
+     "verdict": "open",
+     "weight": 13.2,
+     "short": "2 months of rent",
+     "shortHi": "2 महीने का किराया",
+     "reading": "You pay a deposit of ₹85,000, as much as 2 months of rent. It comes back within 7 days of moving out. Deductions should come with bills.",
+     "readingHi": "आप ₹85,000 की जमा राशि देते हैं, यानी 2 महीने का किराया. घर छोड़ने के 7 दिन के भीतर यह वापस मिलती है। कटौती का बिल माँगें।",
+     "main": "c2",
+     "findings": []
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c1"
+     ],
+     "verdict": "open",
+     "weight": 13,
+     "short": "₹42,500 a month",
+     "shortHi": "₹42,500 हर महीने",
+     "reading": "You pay ₹42,500 a month in rent.",
+     "readingHi": "आप हर महीने ₹42,500 किराया देते हैं।",
+     "main": "c1",
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much warning either side must give. You could be asked to leave with very little time to find another home.",
+     "readingHi": "समझौते में यह नहीं लिखा कि किसे कितने दिन पहले बताना है। हो सकता है आपको नया घर ढूँढने का बहुत कम समय मिले।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "open",
+     "weight": 9,
+     "short": "By the meter",
+     "shortHi": "मीटर के हिसाब से",
+     "reading": "You pay for the electricity and water you use.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।",
+     "main": "c3",
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [
+    "c4",
+    "c5"
+   ],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 42500
+    },
+    {
+     "id": "deposit",
+     "amount": 85000
+    },
+    {
+     "id": "moveInFee",
+     "amount": 5000
+    },
+    {
+     "id": "agreementCost",
+     "amount": 3400
+    },
+    {
+     "id": "brokerage",
+     "amount": 21250
+    }
+   ],
+   "total": 157150
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 85000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "Word file with headings in their own paragraphs",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "Rent agreement",
+    "text": "This agreement is made in Chennai between the Owner and the Tenant.",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "",
+    "heading": "Rent",
+    "text": "The Tenant will pay a monthly rent of Rs. 22,000 before the 5th of every month.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "",
+    "heading": "Security Deposit",
+    "text": "The Tenant has paid Rs. 66,000 as security deposit. The deposit is non-refundable if the Tenant breaks any term.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "",
+    "heading": "Maintenance",
+    "text": "Maintenance charges will be paid by the Tenant as decided by the Owner from time to time.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "",
+    "heading": "Guests",
+    "text": "Unmarried couples and pets are not allowed in the flat.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {
+    "rent": {
+     "value": 22000,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 66000,
+     "clause": "c3",
+     "sentence": 0
+    }
+   },
+   "numbers": {
+    "rent": 22000,
+    "deposit": 66000,
+    "depositMonths": 3,
+    "twoMonthsRent": 44000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "shut",
+     "weight": 21.3,
+     "short": "Can be kept in full",
+     "shortHi": "पूरी रकम जा सकती है",
+     "reading": "You pay a deposit of ₹66,000, as much as 3 months of rent. Deductions should come with bills.",
+     "readingHi": "आप ₹66,000 की जमा राशि देते हैं, यानी 3 महीने का किराया. कटौती का बिल माँगें।",
+     "main": "c3",
+     "findings": [
+      {
+       "id": "deposit-forfeit",
+       "verdict": "shut",
+       "weight": 3,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 1
+        }
+       ],
+       "short": "Can be kept in full",
+       "shortHi": "पूरी रकम जा सकती है",
+       "title": "You can lose the whole deposit",
+       "titleHi": "पूरी जमा राशि जा सकती है",
+       "reading": "One breach of the agreement, and the owner keeps all of your deposit, whatever the real loss was.",
+       "readingHi": "एक शर्त टूटी और मालिक पूरी जमा राशि रख सकते हैं, असली नुकसान चाहे जितना हो।",
+       "practice": "Ask for deductions that match the real cost, with bills.",
+       "practiceHi": "कहें कि कटौती असली ख़र्च के बराबर हो, बिल के साथ।",
+       "ask": "The agreement lets the full deposit be kept. Could we change this to deductions for the actual cost, with bills?",
+       "askHi": "समझौते में पूरी जमा राशि रखने की बात है। क्या इसे असली ख़र्च की कटौती, बिल के साथ, कर सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "Any deduction from the deposit shall match the actual cost and come with bills."
+       }
+      },
+      {
+       "id": "deposit-high",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 0
+        }
+       ],
+       "short": "3 months of rent",
+       "shortHi": "3 महीने का किराया",
+       "title": "The deposit is a little high",
+       "titleHi": "जमा राशि थोड़ी ज़्यादा है",
+       "reading": "You hand over ₹66,000, as much as 3 months of rent, and get it back when you leave.",
+       "readingHi": "आप ₹66,000 देते हैं, यानी 3 महीने का किराया, और जाते समय वापस पाते हैं।",
+       "practice": "Two to three months is common in many cities. The Model Tenancy Act limits it to two, only where a state has adopted it.",
+       "practiceHi": "कई शहरों में दो से तीन महीने आम है। मॉडल टेनेंसी एक्ट दो महीने की सीमा रखता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "The deposit is ₹66,000. Could we make it two months' rent, ₹44,000?",
+       "askHi": "जमा राशि ₹66,000 है। क्या इसे दो महीने का किराया, ₹44,000, किया जा सकता है?",
+       "sources": [
+        "mta"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant pays a refundable security deposit of two months' rent, ₹44,000."
+       }
+      },
+      {
+       "id": "deposit-no-date",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c3",
+         "sentence": 0
+        }
+       ],
+       "short": "No refund date",
+       "shortHi": "वापसी की तारीख़ नहीं",
+       "title": "No date for getting the deposit back",
+       "titleHi": "जमा राशि कब लौटेगी, यह नहीं लिखा",
+       "reading": "The agreement says you pay a deposit. It does not say by when you get it back, so the owner can take as long as they like.",
+       "readingHi": "समझौते में जमा राशि देने की बात है, पर कब तक वापस मिलेगी यह नहीं लिखा। मालिक जितना चाहें समय ले सकते हैं।",
+       "practice": "A window of 15 to 30 days is commonly written in. The Model Tenancy Act says the same day you hand over the flat, only where a state has adopted it.",
+       "practiceHi": "आम तौर पर 15 से 30 दिन लिखे जाते हैं। मॉडल टेनेंसी एक्ट घर सौंपने वाले दिन ही लौटाने की बात करता है, सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है।",
+       "ask": "Could we add a date for returning the deposit, within 15 days of my moving out?",
+       "askHi": "क्या हम जमा राशि लौटाने की तारीख़ जोड़ सकते हैं, मेरे घर छोड़ने के 15 दिन के भीतर?",
+       "sources": [
+        "ipleaders",
+        "mta"
+       ],
+       "fix": {
+        "mode": "append",
+        "text": "The Owner shall refund the deposit within 15 days of the Tenant moving out."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c1",
+      "c2"
+     ],
+     "verdict": "open",
+     "weight": 13,
+     "short": "₹22,000 a month",
+     "shortHi": "₹22,000 हर महीने",
+     "reading": "You pay ₹22,000 a month in rent.",
+     "readingHi": "आप हर महीने ₹22,000 किराया देते हैं।",
+     "main": "c1",
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much warning either side must give. You could be asked to leave with very little time to find another home.",
+     "readingHi": "समझौते में यह नहीं लिखा कि किसे कितने दिन पहले बताना है। हो सकता है आपको नया घर ढूँढने का बहुत कम समय मिले।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "ajar",
+     "weight": 9,
+     "short": "Rules on how you live",
+     "shortHi": "रहने के तरीक़े पर नियम",
+     "reading": "You can have guests, and live normally in your home. The building's own rules still apply.",
+     "readingHi": "आपके मेहमान आ सकते हैं और आप अपने घर में सामान्य ढंग से रह सकते हैं। सोसायटी के नियम फिर भी लागू हैं।",
+     "main": "c5",
+     "findings": [
+      {
+       "id": "house-lifestyle",
+       "verdict": "ajar",
+       "weight": 1,
+       "evidence": [
+        {
+         "clause": "c5",
+         "sentence": 0
+        }
+       ],
+       "short": "Rules on how you live",
+       "shortHi": "रहने के तरीक़े पर नियम",
+       "title": "There are rules about how you live",
+       "titleHi": "आप कैसे रहें, इस पर नियम हैं",
+       "reading": "The agreement decides something personal for you: what you cook, who lives with you or which animals you keep. Make sure you can live with it every day.",
+       "readingHi": "समझौता आपकी निजी बात तय करता है: क्या पकाएँ, किसके साथ रहें या कौन सा जानवर रखें। देख लें कि रोज़ यह निभ सकेगा या नहीं।",
+       "practice": "If it does not suit you, say so before signing. It is much harder afterwards.",
+       "practiceHi": "ठीक न लगे तो दस्तख़त से पहले कहें। बाद में बहुत मुश्किल होता है।",
+       "ask": "The agreement has rules about how I live at home. Could we take this line out?",
+       "askHi": "समझौते में मेरे रहने के तरीक़े पर नियम हैं। क्या यह पंक्ति हटा सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "The Tenant may live in the home as any resident of the building would, without causing a nuisance to neighbours."
+       }
+      }
+     ]
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "ajar",
+     "weight": 11,
+     "short": "Amount left open",
+     "shortHi": "रकम तय नहीं",
+     "reading": "You pay for the electricity and water you use.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "bills-open-ended",
+       "verdict": "ajar",
+       "weight": 2,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "Amount left open",
+       "shortHi": "रकम तय नहीं",
+       "title": "You agree to charges with no number",
+       "titleHi": "आप बिना रकम वाले शुल्क पर हाँ कर रहे हैं",
+       "reading": "The extra charges are whatever the owner says they are that month.",
+       "readingHi": "अतिरिक्त शुल्क उतना होगा जितना मालिक उस महीने बताएँगे।",
+       "practice": "Ask for the current amount in writing, and for increases to match the society's own bill.",
+       "practiceHi": "मौजूदा रकम लिखवाएँ और कहें कि बढ़ोतरी सोसायटी के बिल के बराबर हो।",
+       "ask": "The maintenance amount is left open. Could we write the current figure and tie any change to the society's bill?",
+       "askHi": "रखरखाव की रकम खुली छोड़ी गई है। क्या हम मौजूदा रकम लिख सकते हैं और बदलाव सोसायटी के बिल से जोड़ सकते हैं?",
+       "sources": [],
+       "fix": {
+        "mode": "replace",
+        "text": "Society maintenance charges are paid by the Tenant at the amount shown on the society's bill, with a copy shared."
+       }
+      }
+     ]
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 22000
+    },
+    {
+     "id": "deposit",
+     "amount": 66000
+    }
+   ],
+   "total": 88000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 66000,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "not a lease",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "Dear Priya,",
+    "kind": "clause"
+   },
+   {
+    "id": "c2",
+    "number": "",
+    "heading": "Thank you for the mangoes",
+    "text": "They were lovely.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "",
+    "heading": "",
+    "text": "See you on Sunday.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {},
+   "numbers": {},
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much deposit you pay or when it comes back. If you are handing over any deposit, the paper you sign should say so.",
+     "readingHi": "समझौते में यह नहीं लिखा कि जमा राशि कितनी है और कब वापस मिलेगी। अगर आप पैसा दे रहे हैं तो यह कागज़ पर होना चाहिए।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "rent",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 11.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not state the monthly rent. Every other number in it depends on this one.",
+     "readingHi": "समझौते में महीने का किराया नहीं लिखा है। बाकी सारी रकमें इसी पर टिकी हैं।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much warning either side must give. You could be asked to leave with very little time to find another home.",
+     "readingHi": "समझौते में यह नहीं लिखा कि किसे कितने दिन पहले बताना है। हो सकता है आपको नया घर ढूँढने का बहुत कम समय मिले।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+     "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "looksLikeLease": false
+  },
+  "moveIn": {
+   "lines": [],
+   "total": 0
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "empty",
+  "clauses": [],
+  "reading": {
+   "words": {
+    "owner": "Owner",
+    "tenant": "Tenant"
+   },
+   "facts": {},
+   "numbers": {},
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much deposit you pay or when it comes back. If you are handing over any deposit, the paper you sign should say so.",
+     "readingHi": "समझौते में यह नहीं लिखा कि जमा राशि कितनी है और कब वापस मिलेगी। अगर आप पैसा दे रहे हैं तो यह कागज़ पर होना चाहिए।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "rent",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 11.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not state the monthly rent. Every other number in it depends on this one.",
+     "readingHi": "समझौते में महीने का किराया नहीं लिखा है। बाकी सारी रकमें इसी पर टिकी हैं।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "None written",
+     "shortHi": "कोई शर्त नहीं",
+     "reading": "There is no minimum stay written down. That usually helps you: you can leave by giving notice. It also means the owner is not tied in either.",
+     "readingHi": "कम से कम कितने समय रहना है, यह नहीं लिखा। आम तौर पर यह आपके हक़ में है: नोटिस देकर आप जा सकते हैं। पर मालिक भी बँधा हुआ नहीं है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say how much warning either side must give. You could be asked to leave with very little time to find another home.",
+     "readingHi": "समझौते में यह नहीं लिखा कि किसे कितने दिन पहले बताना है। हो सकता है आपको नया घर ढूँढने का बहुत कम समय मिले।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.75,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who pays for electricity, water or society maintenance. Maintenance alone can add a fair bit to the rent, so find out before you sign.",
+     "readingHi": "बिजली, पानी या सोसायटी का रखरखाव कौन देगा, यह नहीं लिखा। रखरखाव अकेला ही किराये में अच्छा-ख़ासा जोड़ सकता है, इसलिए दस्तख़त से पहले पूछ लें।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [],
+   "looksLikeLease": false
+  },
+  "moveIn": {
+   "lines": [],
+   "total": 0
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [],
+    "total": 0,
+    "depositBack": 0,
+    "assumed": false
+   }
+  ]
+ },
+ {
+  "name": "maintenance paid by the owner is not the tenant's cost",
+  "clauses": [
+   {
+    "id": "c1",
+    "number": "",
+    "heading": "",
+    "text": "LEAVE AND LICENSE AGREEMENT",
+    "kind": "preamble"
+   },
+   {
+    "id": "c2",
+    "number": "1",
+    "heading": "Period",
+    "text": "The Licensor grants to the Licensee leave and license of Flat No. 804 for a period of 22 months commencing from 10th January 2027.",
+    "kind": "clause"
+   },
+   {
+    "id": "c3",
+    "number": "2",
+    "heading": "License fee",
+    "text": "The Licensee shall pay a monthly license fee of Rs. 45,000/- (Rupees Forty Five Thousand only) on or before the 7th day of each month. The license fee shall be increased by 10% after the first 11 months.",
+    "kind": "clause"
+   },
+   {
+    "id": "c4",
+    "number": "3",
+    "heading": "Deposit",
+    "text": "The Licensee has paid an interest free refundable security deposit of Rs. 1,50,000/- which shall be refunded within 30 days of vacating.",
+    "kind": "clause"
+   },
+   {
+    "id": "c5",
+    "number": "4",
+    "heading": "Lock-in",
+    "text": "Neither party shall terminate this agreement during the first 6 months, being the lock-in period.",
+    "kind": "clause"
+   },
+   {
+    "id": "c6",
+    "number": "5",
+    "heading": "Termination",
+    "text": "After the lock-in period either party may terminate this agreement by giving one month's prior written notice to the other.",
+    "kind": "clause"
+   },
+   {
+    "id": "c7",
+    "number": "6",
+    "heading": "Maintenance",
+    "text": "Society maintenance charges of Rs. 4,500 per month shall be borne by the Licensor. Electricity and gas bills shall be paid by the Licensee as per actual.",
+    "kind": "clause"
+   }
+  ],
+  "reading": {
+   "words": {
+    "owner": "Licensor",
+    "tenant": "Licensee"
+   },
+   "facts": {
+    "rent": {
+     "value": 45000,
+     "clause": "c3",
+     "sentence": 0
+    },
+    "deposit": {
+     "value": 150000,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "refundDays": {
+     "value": 30,
+     "clause": "c4",
+     "sentence": 0
+    },
+    "term": {
+     "value": 22,
+     "clause": "c2",
+     "sentence": 0
+    },
+    "lockin": {
+     "value": 6,
+     "clause": "c5",
+     "sentence": 0
+    },
+    "noticeTenant": {
+     "value": 1,
+     "clause": "c6",
+     "sentence": 0
+    },
+    "noticeOwner": {
+     "value": 1,
+     "clause": "c6",
+     "sentence": 0
+    },
+    "increase": {
+     "value": 10,
+     "clause": "c3",
+     "sentence": 1
+    }
+   },
+   "numbers": {
+    "rent": 45000,
+    "deposit": 150000,
+    "refundDays": 30,
+    "term": 22,
+    "lockin": 6,
+    "noticeTenant": 1,
+    "noticeOwner": 1,
+    "increase": 10,
+    "depositMonths": 3.3,
+    "twoMonthsRent": 90000,
+    "rentAfterIncrease": 49500,
+    "increaseYear": 54000
+   },
+   "rooms": [
+    {
+     "id": "deposit",
+     "clauses": [
+      "c4"
+     ],
+     "verdict": "shut",
+     "weight": 18.63,
+     "short": "3.3 months of rent",
+     "shortHi": "3.3 महीने का किराया",
+     "reading": "You pay a deposit of ₹1,50,000, as much as 3.3 months of rent. It comes back within 30 days of moving out. Deductions should come with bills.",
+     "readingHi": "आप ₹1,50,000 की जमा राशि देते हैं, यानी 3.3 महीने का किराया. घर छोड़ने के 30 दिन के भीतर यह वापस मिलती है। कटौती का बिल माँगें।",
+     "main": "c4",
+     "findings": [
+      {
+       "id": "deposit-very-high",
+       "verdict": "shut",
+       "weight": 4,
+       "evidence": [
+        {
+         "clause": "c4",
+         "sentence": 0
+        }
+       ],
+       "short": "3.3 months of rent",
+       "shortHi": "3.3 महीने का किराया",
+       "title": "The deposit is 3.3 months of rent",
+       "titleHi": "जमा राशि 3.3 महीने के किराये जितनी है",
+       "reading": "You hand over ₹1,50,000 before you move in, and it stays with the owner until you leave. The larger it is, the more you depend on their goodwill at the end.",
+       "readingHi": "घर में आने से पहले आप ₹1,50,000 देते हैं और यह आपके जाने तक मालिक के पास रहता है। रकम जितनी बड़ी, आख़िर में आप उतने ही उनकी मर्ज़ी पर निर्भर।",
+       "practice": "Deposits vary a lot by city. The Model Tenancy Act limits a home deposit to two months' rent, but only where a state has adopted it. Asking for less is normal.",
+       "practiceHi": "जमा राशि हर शहर में अलग होती है। मॉडल टेनेंसी एक्ट घर के लिए दो महीने की सीमा रखता है, पर सिर्फ़ वहाँ जहाँ राज्य ने इसे अपनाया है। कम करने को कहना आम बात है।",
+       "ask": "The deposit is ₹1,50,000, which is 3.3 months of rent. Could we bring it down to two months, ₹90,000?",
+       "askHi": "जमा राशि ₹1,50,000 है, यानी 3.3 महीने का किराया। क्या इसे दो महीने, ₹90,000, किया जा सकता है?",
+       "sources": [
+        "mta",
+        "pib"
+       ],
+       "fix": {
+        "mode": "replace",
+        "text": "The Licensee pays a refundable security deposit of two months' rent, ₹90,000."
+       }
+      }
+     ]
+    },
+    {
+     "id": "rent",
+     "clauses": [
+      "c3"
+     ],
+     "verdict": "open",
+     "weight": 13,
+     "short": "₹45,000 a month",
+     "shortHi": "₹45,000 हर महीने",
+     "reading": "You pay ₹45,000 a month in rent. It goes up by 10% when the agreement is renewed.",
+     "readingHi": "आप हर महीने ₹45,000 किराया देते हैं। नवीनीकरण पर यह 10% बढ़ता है।",
+     "main": "c3",
+     "findings": []
+    },
+    {
+     "id": "lockin",
+     "clauses": [
+      "c5"
+     ],
+     "verdict": "open",
+     "weight": 12.5,
+     "short": "6 months",
+     "shortHi": "6 महीने",
+     "reading": "You agree to stay at least 6 months. After that you only need to give notice.",
+     "readingHi": "आप कम से कम 6 महीने रहने को राज़ी होते हैं। उसके बाद सिर्फ़ नोटिस देना काफ़ी है।",
+     "main": "c5",
+     "findings": []
+    },
+    {
+     "id": "notice",
+     "clauses": [
+      "c2",
+      "c6"
+     ],
+     "verdict": "open",
+     "weight": 11.2,
+     "short": "1 month",
+     "shortHi": "1 महीना",
+     "reading": "To leave, you give 1 month of notice. The owner gives you 1 month.",
+     "readingHi": "घर छोड़ने के लिए आप 1 महीना का नोटिस देते हैं। मालिक आपको 1 महीना का नोटिस देते हैं।",
+     "main": "c6",
+     "findings": []
+    },
+    {
+     "id": "repairs",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 10.25,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say who fixes a leaking wall, a dead geyser or a tripping switch. That argument usually happens after the water is already on the floor.",
+     "readingHi": "दीवार से पानी रिसे, गीज़र ख़राब हो या स्विच न चले, तो कौन ठीक कराएगा, यह नहीं लिखा। यह बहस अक्सर नुकसान होने के बाद होती है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "house",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 6,
+     "short": "No rules written",
+     "shortHi": "कोई नियम नहीं",
+     "reading": "Nothing is written about guests, pets or timings. That leaves you free today, and open to a new rule tomorrow.",
+     "readingHi": "मेहमान, पालतू जानवर या समय के बारे में कुछ नहीं लिखा। आज आप आज़ाद हैं, पर कल नया नियम आ सकता है।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "entry",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 7,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "The agreement does not say when the owner may come in, or how much warning you get.",
+     "readingHi": "समझौते में यह नहीं लिखा कि मालिक कब घर में आ सकते हैं और आपको कितना पहले बताएँगे।",
+     "main": null,
+     "findings": []
+    },
+    {
+     "id": "bills",
+     "clauses": [
+      "c7"
+     ],
+     "verdict": "open",
+     "weight": 9,
+     "short": "By the meter",
+     "shortHi": "मीटर के हिसाब से",
+     "reading": "You pay for the electricity and water you use.",
+     "readingHi": "जितनी बिजली और पानी इस्तेमाल करें, उतना आप देते हैं।",
+     "main": "c7",
+     "findings": []
+    },
+    {
+     "id": "handover",
+     "clauses": [],
+     "verdict": "missing",
+     "weight": 9.5,
+     "short": "Not written down",
+     "shortHi": "लिखा नहीं है",
+     "reading": "Nothing says how the flat will be checked when you leave. Without a list or photos from day one, any scratch can be called yours.",
+     "readingHi": "जाते समय घर की जाँच कैसे होगी, यह नहीं लिखा। पहले दिन की सूची या तस्वीरों के बिना कोई भी निशान आपका कहा जा सकता है।",
+     "main": null,
+     "findings": []
+    }
+   ],
+   "other": [],
+   "looksLikeLease": true
+  },
+  "moveIn": {
+   "lines": [
+    {
+     "id": "firstRent",
+     "amount": 45000
+    },
+    {
+     "id": "deposit",
+     "amount": 150000
+    }
+   ],
+   "total": 195000
+  },
+  "leave": [
+   {
+    "month": 1,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 225000
+     }
+    ],
+    "total": 225000,
+    "depositBack": 0,
+    "assumed": true
+   },
+   {
+    "month": 1,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 225000
+     }
+    ],
+    "total": 225000,
+    "depositBack": 0,
+    "assumed": true
+   },
+   {
+    "month": 4,
+    "notice": true,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 90000
+     }
+    ],
+    "total": 90000,
+    "depositBack": 60000,
+    "assumed": true
+   },
+   {
+    "month": 4,
+    "notice": false,
+    "lines": [
+     {
+      "id": "lockinRest",
+      "amount": 90000
+     }
+    ],
+    "total": 90000,
+    "depositBack": 60000,
+    "assumed": true
+   },
+   {
+    "month": 8,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 150000,
+    "assumed": false
+   },
+   {
+    "month": 8,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 45000
+     }
+    ],
+    "total": 45000,
+    "depositBack": 105000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": true,
+    "lines": [],
+    "total": 0,
+    "depositBack": 150000,
+    "assumed": false
+   },
+   {
+    "month": 11,
+    "notice": false,
+    "lines": [
+     {
+      "id": "noticeRent",
+      "amount": 45000
+     }
+    ],
+    "total": 45000,
+    "depositBack": 105000,
+    "assumed": false
+   }
+  ]
+ }
+]
