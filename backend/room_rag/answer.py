@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 from collections.abc import Awaitable, Callable
@@ -16,8 +17,12 @@ from .index import ClauseIndex, Embed
 # Takes the instructions and the message, gives back the JSON text the model wrote.
 Complete = Callable[[str, str], Awaitable[str]]
 
+log = logging.getLogger("room")
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 OPENAI_URL = "https://api.openai.com/v1"
 ANTHROPIC_URL = "https://api.anthropic.com"
+MAX_EMBEDDED = 100  # Gemini takes no more than this in one request.
 
 SCHEMA = {
     "type": "object",
@@ -63,8 +68,12 @@ class Answerer:
     @classmethod
     def from_env(cls) -> Answerer | None:
         """Uses whichever key the server was given. Returns None when it has none."""
-        if os.getenv("OPENAI_API_KEY"):
-            return cls(_openai(), _embeddings())
+        if key := os.getenv("GEMINI_API_KEY"):
+            url = os.getenv("GEMINI_BASE_URL") or GEMINI_URL
+            return cls(_openai(key, url, os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"), _embeddings(key, url, os.getenv("GEMINI_EMBED_MODEL")))
+        if key := os.getenv("OPENAI_API_KEY"):
+            url = os.getenv("OPENAI_BASE_URL") or OPENAI_URL
+            return cls(_openai(key, url, os.getenv("OPENAI_MODEL") or "gpt-4o-mini"), _embeddings(key, url, os.getenv("OPENAI_EMBED_MODEL")))
         if os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN"):
             return cls(_anthropic())
         return None
@@ -115,11 +124,25 @@ def _parse(raw: str) -> dict[str, Any]:
         raise CannotAnswer("The model gave an answer that could not be read. Try again.") from e
 
 
-def _openai() -> Complete:
+def _explained(e: Exception) -> CannotAnswer:
+    """What went wrong, for the visitor. The log gets the kind of error only, because its text may quote the agreement."""
+    status = getattr(e, "status_code", None)
+    log.warning("model failed: %s %s", type(e).__name__, status or "")
+    if status == 429:
+        return CannotAnswer("The free allowance for written answers is used up for now. Try again in a minute, or tomorrow if it keeps happening.")
+    # Gemini answers a bad key with 400, the others with 401 or 403.
+    if status in (401, 403) or (status == 400 and "api key" in str(e).lower()):
+        return CannotAnswer("The model did not accept this server's key, so there are no written answers right now.")
+    if status == 404:
+        return CannotAnswer("The model this server is set to use is not available, so there are no written answers right now.")
+    return CannotAnswer("The model could not be reached. Try again in a minute.")
+
+
+def _openai(key: str, url: str, model: str) -> Complete:
+    """Any service with the OpenAI style API. Gemini has one too."""
     import openai
 
-    client = openai.AsyncOpenAI(base_url=os.getenv("OPENAI_BASE_URL") or OPENAI_URL, timeout=45)
-    model = os.getenv("OPENAI_MODEL") or "gpt-4o-mini"
+    client = openai.AsyncOpenAI(api_key=key, base_url=url, timeout=25, max_retries=1)
 
     async def complete(instructions: str, message: str) -> str:
         try:
@@ -128,30 +151,30 @@ def _openai() -> Complete:
                 messages=[{"role": "system", "content": instructions}, {"role": "user", "content": message}],
                 response_format={"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": SCHEMA}},
             )
-        except openai.RateLimitError as e:
-            raise CannotAnswer("The model is busy. Try again in a minute.") from e
         except openai.APIError as e:
-            raise CannotAnswer("The model could not be reached. Try again in a minute.") from e
-        return r.choices[0].message.content or ""
+            raise _explained(e) from e
+        return (r.choices[0].message.content if r.choices else None) or ""
 
     return complete
 
 
-def _embeddings() -> Embed | None:
+def _embeddings(key: str, url: str, model: str | None) -> Embed | None:
     """Optional. Without a model named, the index uses its own word vectors."""
-    model = os.getenv("OPENAI_EMBED_MODEL")
     if not model:
         return None
     import openai
 
-    client = openai.AsyncOpenAI(base_url=os.getenv("OPENAI_BASE_URL") or OPENAI_URL, timeout=30)
+    client = openai.AsyncOpenAI(api_key=key, base_url=url, timeout=15, max_retries=0)
 
-    async def embed(texts: list[str]) -> list[list[float]]:
+    async def embed(texts: list[str]) -> list[list[float]] | None:
+        if len(texts) > MAX_EMBEDDED:
+            return None
         try:
-            r = await client.embeddings.create(model=model, input=texts)
+            r = await client.embeddings.create(model=model, input=texts, encoding_format="float")
         except openai.APIError as e:
-            raise CannotAnswer("The model could not be reached. Try again in a minute.") from e
-        return [d.embedding for d in r.data]
+            log.warning("embeddings failed: %s %s", type(e).__name__, getattr(e, "status_code", ""))
+            return None
+        return [d.embedding for d in r.data] if len(r.data) == len(texts) else None
 
     return embed
 
@@ -159,7 +182,7 @@ def _embeddings() -> Embed | None:
 def _anthropic() -> Complete:
     import anthropic
 
-    client = anthropic.AsyncAnthropic(base_url=os.getenv("ANTHROPIC_BASE_URL") or ANTHROPIC_URL, timeout=45)
+    client = anthropic.AsyncAnthropic(base_url=os.getenv("ANTHROPIC_BASE_URL") or ANTHROPIC_URL, timeout=25, max_retries=1)
     model = os.getenv("ANTHROPIC_MODEL") or "claude-opus-5-5"
 
     async def complete(instructions: str, message: str) -> str:
@@ -171,10 +194,8 @@ def _anthropic() -> Complete:
                 messages=[{"role": "user", "content": message}],
                 output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
             )
-        except anthropic.RateLimitError as e:
-            raise CannotAnswer("The model is busy. Try again in a minute.") from e
         except anthropic.APIError as e:
-            raise CannotAnswer("The model could not be reached. Try again in a minute.") from e
+            raise _explained(e) from e
         if r.stop_reason == "refusal":
             raise CannotAnswer("The model declined to answer this one. Try asking it another way.")
         return next((b.text for b in r.content if b.type == "text"), "")

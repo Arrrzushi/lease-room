@@ -22,7 +22,8 @@ try:
 except ImportError:  # No wheel for this platform. The maths below gives the same order, only slower.
     faiss = None
 
-Embed = Callable[[list[str]], Awaitable[list[list[float]]]]
+# Gives one vector for each text, or None when it cannot, and then the words are used.
+Embed = Callable[[list[str]], Awaitable[list[list[float]] | None]]
 
 ROOM_WEIGHT = 2.5
 STOP = set(
@@ -88,9 +89,9 @@ class ClauseIndex:
         """The clauses closest to the question, nearest first."""
         if not self.clauses:
             return []
-        if self._embed:
-            texts = [f"{c['heading']}. {c['text']}" for c in self.clauses]
-            rows = np.array(await self._embed([*texts, question]), dtype="float32")
+        made = await self._embed([*(f"{c['heading']}. {c['text']}" for c in self.clauses), question]) if self._embed else None
+        if made:
+            rows = np.array(made, dtype="float32")
             vectors, query = _unit(rows[:-1]), _unit(rows[-1:])
         else:
             vectors, query = self._word_vectors(question)

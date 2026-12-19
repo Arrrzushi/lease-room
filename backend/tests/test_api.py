@@ -93,3 +93,38 @@ def test_only_listed_sites_may_call(client):
 def test_there_is_no_way_to_set_a_key(client):
     paths = set(client.get("/openapi.json").json()["paths"])
     assert paths == {"/health", "/read", "/read/file", "/ask"}
+
+
+def test_each_visitor_has_a_limit(client, monkeypatch):
+    with_model()
+    monkeypatch.setattr(main, "ASKS_PER_VISITOR", 1)
+    monkeypatch.setenv("VERCEL", "1")
+    clauses = client.post("/read", json={"text": TEXT}).json()["clauses"]
+    ask = {"question": "Who pays for repairs?", "clauses": clauses}
+    statuses = [client.post("/ask", json=ask, headers={"X-Vercel-Forwarded-For": ip}).status_code for ip in ("1.1.1.1", "1.1.1.1", "2.2.2.2")]
+    assert statuses == [200, 429, 200]
+
+
+def test_a_made_up_address_does_not_help_outside_vercel(client, monkeypatch):
+    with_model()
+    monkeypatch.setattr(main, "ASKS_PER_VISITOR", 1)
+    monkeypatch.delenv("VERCEL", raising=False)
+    clauses = client.post("/read", json={"text": TEXT}).json()["clauses"]
+    ask = {"question": "Who pays for repairs?", "clauses": clauses}
+    assert [client.post("/ask", json=ask, headers={"X-Vercel-Forwarded-For": ip}).status_code for ip in ("1.1.1.1", "2.2.2.2")] == [200, 429]
+
+
+def test_the_same_routes_answer_under_api(client):
+    assert client.get("/api/health").json() == {"ok": True, "ask": False}
+    assert client.post("/api/read", json={"text": TEXT}).json()["moveIn"]["total"] == 352000
+
+
+def test_a_crash_is_plain_and_the_log_does_not_quote(client, caplog):
+    async def complete(_instructions, message):
+        raise RuntimeError(message)
+
+    main.app.dependency_overrides[main.answerer] = lambda: Answerer(complete)
+    clauses = client.post("/read", json={"text": TEXT}).json()["clauses"]
+    r = client.post("/ask", json={"question": "Who pays for repairs?", "clauses": clauses})
+    assert r.status_code == 500 and "went wrong" in r.json()["detail"]
+    assert "RuntimeError" in caplog.text and "Tenant" not in caplog.text
