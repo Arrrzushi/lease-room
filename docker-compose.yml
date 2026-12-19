@@ -4,6 +4,9 @@ services:
     ports:
       - "8000:8000"
     environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GEMINI_EMBED_MODEL: ${GEMINI_EMBED_MODEL:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
@@ -12,7 +15,8 @@ services:
       ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
       ROOM_ALLOWED_ORIGINS: ${ROOM_ALLOWED_ORIGINS:-http://localhost:3000}
-      ROOM_ASKS_PER_HOUR: ${ROOM_ASKS_PER_HOUR:-200}
+      ROOM_ASKS_PER_HOUR: ${ROOM_ASKS_PER_HOUR:-100}
+      ROOM_ASKS_PER_VISITOR_HOUR: ${ROOM_ASKS_PER_VISITOR_HOUR:-20}
 
   frontend:
     build:
