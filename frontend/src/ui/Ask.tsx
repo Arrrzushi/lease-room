@@ -117,7 +117,7 @@ export function Ask({ clauses, reading, lang, onEnter }: Props) {
                 </blockquote>
               )
             })}
-            <p className="small">Written by a language model on your server. The quotes were checked against your agreement.</p>
+            <p className="small">Written by a language model. The quotes were checked against your agreement.</p>
           </div>
         )}
         {result?.kind === 'found' && (
@@ -145,7 +145,7 @@ export function Ask({ clauses, reading, lang, onEnter }: Props) {
       </div>
       <p className="small">
         {server
-          ? 'Pressing Ask sends this agreement and your question to the server this site is connected to. The suggestions above are answered here in your browser.'
+          ? 'Pressing Ask sends this agreement and your question to this site’s server and on to an AI service, which may keep them to improve its products. Take out names and numbers first. The suggestions above are answered here in your browser.'
           : 'This matches your words to the clauses, here in your browser. For written answers, run the Room server with a model key.'}
       </p>
     </section>

@@ -4,6 +4,7 @@ import { readClauses, rules } from './engine/engine'
 import { rupees } from './engine/numbers'
 import { splitClauses } from './engine/text'
 import type { Clause, Reading, SubjectId, Verdict } from './engine/types'
+import { hasServer } from './lib/api'
 import { CannotRead, readFile } from './lib/readFile'
 import { forgetWidths } from './plan/measure'
 import { PlanStage, useLayoutOptions } from './plan/PlanStage'
@@ -292,7 +293,7 @@ export default function App() {
           <h2>What this is, and is not</h2>
           <div className="foot-text">
             <p>Room is a reading aid, not legal advice. It matches the words of an agreement against a fixed list of rules, so it can miss things a person would catch. Rent is a state subject in India, and the law that applies depends on where the home is. For a large deposit or a dispute, speak to a lawyer.</p>
-            <p>Files are read in your browser. Nothing is uploaded or stored, and closing this page clears everything. The two samples were written for this site and describe no real flat.</p>
+            <p>Files are read in your browser. {hasServer ? 'The agreement leaves it only if you press Ask. This site stores nothing' : 'Nothing is uploaded or stored'}, and closing this page clears everything. The two samples were written for this site and describe no real flat.</p>
           </div>
           <details>
             <summary>Sources behind the rules</summary>

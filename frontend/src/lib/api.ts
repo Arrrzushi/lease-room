@@ -35,7 +35,11 @@ export async function ask(question: string, clauses: Clause[], lang: string, sig
   }
   if (!r.ok) {
     const detail = ((await r.json().catch(() => ({}))) as { detail?: unknown }).detail
-    throw new Error(typeof detail === 'string' ? detail : 'The server could not answer. Try again in a minute.')
+    if (typeof detail === 'string') throw new Error(detail)
+    // These two can come from the host itself, before the server is asked.
+    if (r.status === 429) throw new Error('Too many questions in a short time. Try again in ten minutes.')
+    if (r.status === 413) throw new Error('This agreement is too long to send.')
+    throw new Error('The server could not answer. Try again in a minute.')
   }
   return (await r.json()) as Answer
 }
