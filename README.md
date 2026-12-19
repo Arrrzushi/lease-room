@@ -34,7 +34,7 @@ Statements about law were checked against the published text of the Model Tenanc
 
 ## Privacy
 
-Files are read in the browser. Nothing is uploaded, and nothing is kept after the page closes. The one exception is the optional question box below: with a server connected, pressing Ask sends the agreement and the question to that server, which passes the closest clauses to the model and stores nothing.
+Files are read in the browser. Nothing is uploaded, and nothing is kept after the page closes. The one exception is the optional question box below: with a server connected, pressing Ask sends the agreement and the question to that server, which passes the closest clauses to the model and stores nothing. On Gemini's free plan, Google may use what is sent to improve its products, and the page says so next to the button.
 
 ## Run it
 
@@ -58,20 +58,31 @@ You need Python 3.12 or newer.
 cd backend
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-export OPENAI_API_KEY=your-key
+export GEMINI_API_KEY=your-key
 uvicorn main:app --port 8000
 ```
 
 Then build the site with `VITE_API_URL=http://localhost:8000`.
 
-- `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is needed for answers. Keys are read from the environment on the server and never reach the browser. Without one, the question box finds matching clauses in the browser instead.
+- `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` is needed for answers, and the first one that is set is used. Keys are read from the environment on the server and never reach the browser. Without one, the question box finds matching clauses in the browser instead.
 - `OPENAI_BASE_URL` and `ANTHROPIC_BASE_URL` point to any service that speaks the same API.
 - `ROOM_ALLOWED_ORIGINS` lists the sites that may call the server.
 - `.env.example` has the rest.
 
+The server answers up to 20 questions an hour for each visitor and 100 for everybody. It has no database, so each running copy counts for itself.
+
+## Put it online
+
+`vercel.json` puts the site and the server in one Vercel project. The site is at the root and the server is under `/api`, so the browser only ever talks to one address.
+
+- Import this repository with the root folder left as it is, and set `GEMINI_API_KEY`.
+- Add one rate limit rule in the project's firewall: path starts with `/api/ask`, 10 requests in 10 minutes for each IP address. This is the limit that holds across copies of the server.
+
+This uses Vercel Services, which is in beta.
+
 `docker compose up --build` runs both, with the site on port 3000 and the server on port 8000.
 
-On a host that already builds this repository, use `frontend` as the root folder, `npm run build` as the command and `build` as the output folder. The setting that used to be called `REACT_APP_API_URL` is now `VITE_API_URL`.
+To host the site alone, use `frontend` as the root folder, `npm run build` as the command and `build` as the output folder. The setting that used to be called `REACT_APP_API_URL` is now `VITE_API_URL`.
 
 ## Tests
 
